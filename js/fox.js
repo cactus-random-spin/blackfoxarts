@@ -12,7 +12,27 @@
   const bg = pal.fox.map(c => [...c]);
 
   /* ---------- frames: the first one at once, then every 8th, 4th, ... so that scrolling works before all is here ---------- */
-  const get = n => { const key = kind + '/' + n; if (!imgs[key]) { const i = imgs[key] = new Image(); i.decoding = 'async'; i.onload = () => { i.ok = true; dirty = true; }; i.src = `assets/fox/${key}.webp`; } return imgs[key]; };
+  /* A frame is kept packed; only the ones near the current scroll are unpacked, in the background, never while drawing. */
+  const live = new Set(); let jobs = 0;
+  const get = n => {
+    const key = kind + '/' + n; if (imgs[key]) return imgs[key];
+    const i = imgs[key] = { on: [], addEventListener(e, f) { this.on.push(f); } }, src = `assets/fox/${key}.webp`, done = ok => { i.ok = ok; dirty = true; i.on.splice(0).forEach(f => f()); };
+    const plain = () => { const m = new Image(); m.onload = () => { i.src = m; done(true); }; m.onerror = () => done(false); m.src = src; };      // opened from the disk
+    if (location.protocol === 'file:') plain(); else fetch(src).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => { i.src = b; done(true); }).catch(plain);
+    return i;
+  };
+  function unpack(i) { if (!i || !i.ok || i.bmp || i.busy || jobs >= 4) return; i.busy = true; jobs++; createImageBitmap(i.src).then(b => { i.bmp = b; live.add(i); dirty = true; }).catch(() => {}).then(() => { i.busy = false; jobs--; }); }
+  function keep() {                                                  // nearest frames first, then the rest of the window; far ones are dropped
+    const list = [], x = { a: A * S.a, b: B * S.b, c: C * (kind === 'phone' ? S.c : 2) }, o = want(), to = { a: o.a * S.a, b: o.b * S.b, c: o.c * (kind === 'phone' ? S.c : 2) }, add = n => { const i = imgs[kind + '/' + n]; if (i) list.push(i); };
+    const on = o.close ? 'c' : B > 0 || o.b > 0 ? 'b' : 'a', at = btns.findIndex(b => b.dataset.skin === skin);
+    if (skin !== 'fox') add('s_' + skin); if (wipe < 1 && prev !== 'fox') add('s_' + prev); if (hover) add('s_' + hover);
+    const near = (s, n) => { const c = Math.round(x[s] / S.step) * S.step, d = to[s] >= x[s] ? 1 : -1; for (let k = 0; k <= n; k++) { add(name(s, c + d * k * S.step)); if (k && k <= 3) add(name(s, c - d * k * S.step)); } };
+    near(on, 9); if (A < .1) { add('l_L'); add('l_R'); }
+    if (o.i >= 0) { [o.i, o.i + 1, o.i - 1].forEach(k => btns[k] && add('s_' + btns[k].dataset.skin)); }
+    if (on === 'a' && A > .6) add('s_' + btns[0].dataset.skin); if (on === 'a' && A > .9) { near('b', 3); add(name('a', S.a)); }
+    if (on === 'b' && B < .15) { add('s_' + btns[btns.length - 1].dataset.skin); add(name('a', S.a)); near('a', 2); } if (scrollY > L.s) near('c', 4);
+    list.forEach(unpack); const w = new Set(list); for (const i of live) if (!w.has(i) && live.size > 26) { i.bmp.close(); i.bmp = null; live.delete(i); }
+  }
   const name = (s, i) => s + '_' + String(i).padStart(2, '0');
   function queue() {
     const k = kind, q = new Set(['l_L', 'l_R']);
@@ -21,12 +41,12 @@
     const next = () => { while (busy < 5 && list.length && k === kind) { const i = get(list.shift()); if (i.ok) continue; busy++; const f = () => { busy--; next(); }; i.addEventListener('load', f, { once: true }); i.addEventListener('error', f, { once: true }); } };
     next();
   }
-  function nearest(s, x) { let best = null, d = 99; for (let i = 0; i <= S[s]; i += S.step) { const im = imgs[kind + '/' + name(s, i)]; if (im && im.ok && Math.abs(i - x) < d) { d = Math.abs(i - x); best = im; } } return best; }
+  function nearest(s, x) { let best = null, d = 99; for (let i = 0; i <= S[s]; i += S.step) { const im = imgs[kind + '/' + name(s, i)]; if (im && im.bmp && Math.abs(i - x) < d) { d = Math.abs(i - x); best = im; } } return best; }
 
   const measure = () => { const y = e => e.getBoundingClientRect().top + scrollY; L = { w: y(sec.work), wh: sec.work.offsetHeight, s: y(sec.serv), p: y(sec.price), c: y(sec.cont) }; dirty = true; };
   let dpr = 1;
   function size() {
-    W = cv.clientWidth; H = cv.clientHeight; dpr = Math.min(devicePixelRatio || 1, 1.75); cv.width = W * dpr; cv.height = H * dpr;
+    W = cv.clientWidth; H = cv.clientHeight; dpr = Math.min(devicePixelRatio || 1, kind === 'phone' || innerWidth <= 860 ? 1.75 : 1.25); cv.width = W * dpr; cv.height = H * dpr;
     const k = W / H < 1 || W <= 860 ? 'phone' : 'desk';
     if (k !== kind) { kind = k; S = SET[k]; const f = get('a_00'); if (f.ok) queue(); else f.addEventListener('load', queue, { once: true }); }
     measure();
@@ -38,7 +58,7 @@
     return { a: cl(y / (L.w - vh * .15)), b: cl((y - end - vh * .02) / (L.s + vh * .25 - end)), c: cl((y - L.c + vh) / vh), close: y > L.p, i: y > from && q < n ? Math.floor(cl(q, 0, n - 1)) : -1 };
   }
   function setSkin(k) {
-    if (k === skin || (k !== 'fox' && !get('s_' + k).ok)) return;
+    if (k === skin || (k !== 'fox' && !get('s_' + k).bmp)) return;
     const at = s => btns.findIndex(b => b.dataset.skin === s); dir = at(k) >= at(skin) ? 1 : -1; prev = skin; skin = k; wipe = still ? 1 : 0;
   }
 
@@ -54,9 +74,9 @@
   }
   /* the picture fills the screen; ax 1 = kept at the right edge, 0 = at the left */
   function place(im, ax, par, dx = 0) {
-    if (!im || !im.ok) return; const p = kind === 'phone', s = Math.max(W / S.w, H / S.h) * 1.015, w = S.w * s, h = S.h * s;
+    if (!im || !im.bmp) return; const p = kind === 'phone', s = Math.max(W / S.w, H / S.h) * 1.015, w = S.w * s, h = S.h * s;
     const near = p ? 0 : Math.max(0, 1.56 - W / H) * .5 * W;                 // narrow windows: the fox steps aside from the text
-    g.drawImage(im, near * mix(-.3, 1, ax) + (p ? (W - w) / 2 : mix(-W * .035, W - w, ax)) + (.5 - mx) * par + (p ? 0 : dx), p ? 0 : (H - h) * .35, w, h);
+    g.drawImage(im.bmp, near * mix(-.3, 1, ax) + (p ? (W - w) / 2 : mix(-W * .035, W - w, ax)) + (.5 - mx) * par + (p ? 0 : dx), p ? 0 : (H - h) * .35, w, h);
   }
   function wave(t, w) {                                              // wavy line that repaints the fox from below, or from above
     const y = dir > 0 ? mix(H * 1.08, -H * .08, w) : mix(-H * .08, H * 1.08, w), base = dir > 0 ? H : 0; g.beginPath(); g.moveTo(0, base);
@@ -90,6 +110,7 @@
     setSkin(hv || (inWork && o.i >= 0 ? btns[o.i].dataset.skin : 'fox')); if (!inWork) wipe = 1; else wipe = Math.min(1, wipe + dt / 750);
     const on = o.i >= 0 ? o.i : scrollY > L.w ? btns.length - 1 : 0; btns.forEach((b, i) => b.classList.toggle('on', hv ? b.dataset.skin === hv : i === on));
     const aim = pal[inWork ? skin : 'fox'], cs = still ? 1 : 1 - Math.pow(.01, dt / 1000); bg.forEach((c, i) => c.forEach((v, j) => c[j] = mix(v, aim[i][j], cs)));
+    keep();
     const covered = scrollY > L.p && scrollY + innerHeight < L.c; if (!covered && (!still || dirty)) { draw(t, o); dirty = false; }
     if (!still) requestAnimationFrame(frame);
   }
@@ -105,6 +126,6 @@
   }, { passive: true });
   addEventListener('resize', size); new ResizeObserver(measure).observe($('main'));
   size(); const w0 = want(); A = w0.a; B = w0.b; C = w0.c; hy = scrollY;
-  if (still) setInterval(() => dirty && frame(performance.now()), 120); else requestAnimationFrame(frame);
+  if (still) setInterval(() => { keep(); if (dirty) frame(performance.now()); }, 120); else requestAnimationFrame(frame);
   window.FOX = { state: () => ({ A, B, C, skin, kind, ready: Object.values(imgs).filter(i => i.ok).length, all: Object.keys(imgs).length }) };
 })();
