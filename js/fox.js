@@ -2,7 +2,7 @@
    on the first screen the light follows the cursor, in "Work" the fox changes its coat. */
 (function () {
   'use strict';
-  const $ = s => document.querySelector(s), cv = $('#stage'), g = cv.getContext('2d'), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const $ = s => document.querySelector(s), cv = $('#stage'), g = cv.getContext('2d', { alpha: false }), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), mix = (a, b, t) => a + (b - a) * t, ez = t => t * t * (3 - 2 * t);
   const SET = { desk: { w: 1600, h: 1000, a: 40, b: 44, c: 16, step: 1 }, phone: { w: 780, h: 1400, a: 40, b: 44, c: 16, step: 2 } };
   const BG = { fox: ['#a8441f', '#0b1f27'], gelato: ['#23807b', '#0c3338'], kiln: ['#b5532f', '#47190f'], verdant: ['#7a3263', '#26101f'], lumen: ['#1b1258', '#060511'], paper: ['#1f6f90', '#0a2b3d'], halo: ['#7c2133', '#1d080d'] };
@@ -46,7 +46,8 @@
   const measure = () => { const y = e => e.getBoundingClientRect().top + scrollY; L = { w: y(sec.work), wh: sec.work.offsetHeight, s: y(sec.serv), p: y(sec.price), c: y(sec.cont) }; dirty = true; };
   let dpr = 1;
   function size() {
-    W = cv.clientWidth; H = cv.clientHeight; dpr = Math.min(devicePixelRatio || 1, kind === 'phone' || innerWidth <= 860 ? 1.75 : 1.25); cv.width = W * dpr; cv.height = H * dpr;
+    W = cv.clientWidth; H = cv.clientHeight; dpr = Math.min(devicePixelRatio || 1, kind === 'phone' || innerWidth <= 860 ? 1.75 : Math.max(1, Math.min(1.25, 1600 / W)));   // no more pixels than the frames have
+    cv.width = W * dpr; cv.height = H * dpr;
     const k = W / H < 1 || W <= 860 ? 'phone' : 'desk';
     if (k !== kind) { kind = k; S = SET[k]; const f = get('a_00'); if (f.ok) queue(); else f.addEventListener('load', queue, { once: true }); }
     measure();
@@ -83,12 +84,17 @@
     for (let x = 0; x <= W + 24; x += 24) g.lineTo(x, y + Math.sin(x * .011 + t * .004) * H * .028 + Math.sin(x * .023 - t * .003) * H * .014);
     g.lineTo(W, base); g.closePath(); g.clip();
   }
+  const glow = document.createElement('canvas'), gl = glow.getContext('2d'); glow.width = 320; glow.height = 200; let glowKey = '';
   function draw(t, o) {
     const p = kind === 'phone', side = o.close ? 1 : 1 - ez(B), gx = p ? W * .6 : W * mix(.30, .76, side), gy = p ? H * .3 : H * .5, par = p ? 0 : 14;
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const G = g.createRadialGradient(gx, gy, 0, gx, gy, Math.max(W, H) * .62);
-    for (let i = 0; i <= 8; i++) { const u = i / 8, m = ez(u); G.addColorStop(u, `rgb(${bg[0].map((v, j) => Math.round(mix(v, bg[1][j], m)))})`); }
-    const back = () => { g.fillStyle = G; g.fillRect(0, 0, W, H); }; back();
+    const key = [gx, gy, W, H, ...bg.flat()].map(v => Math.round(v)).join();          // the glow is painted small, and only when it changes
+    if (key !== glowKey) {
+      glowKey = key; const k = glow.width / W, G = gl.createRadialGradient(gx * k, gy * k, 0, gx * k, gy * k, Math.max(W, H) * .62 * k); gl.setTransform(1, 0, 0, glow.height / (H * k), 0, 0);
+      for (let i = 0; i <= 8; i++) { const u = i / 8, m = ez(u); G.addColorStop(u, `rgb(${bg[0].map((v, j) => Math.round(mix(v, bg[1][j], m)))})`); }
+      gl.fillStyle = G; gl.fillRect(0, 0, glow.width, H * k);
+    }
+    const back = () => g.drawImage(glow, 0, 0, W, H); back();
     if (o.close) place(nearest('c', C * (kind === 'phone' ? S.c : 2)), 1, par * 1.6, W * (.09 + .04 * C));
     else if (B > 0) place(nearest('b', B * S.b), side, par);
     else if (A >= .985 && (skin !== 'fox' || wipe < 1)) {
