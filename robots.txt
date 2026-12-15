@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /
+# At launch: replace "Disallow: /" with "Allow: /"

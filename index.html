@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlackFoxArts: websites, apps and animation for small businesses</title>
+<meta name="description" content="Websites, apps, 3D and 2D animation and graphic design for small businesses, made by one studio.">
+<!-- Preview: closed to search engines. Remove this line and open robots.txt at launch. -->
+<meta name="robots" content="noindex, nofollow">
+<!-- id of the visit counters (js/stats.js, stats.html, scripts/archive-stats.mjs) -->
+<meta name="stats-id" content="blackfoxarts-5nxek">
+<meta name="theme-color" content="#0b1f27">
+<meta property="og:title" content="BlackFoxArts">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<header class="header">
+  <div class="header__inner">
+    <a class="brand" href="#top"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M5 3 17 13.5h14L43 3l3 25-14 8-8 9-8-9-14-8z"/><path class="eye" d="m12 24 9 4.5-6 1.2zM36 24l-9 4.5 6 1.2z"/></svg>BlackFoxArts</a>
+    <nav class="nav" id="nav" aria-label="Menu">
+      <a data-i18n="nav.work" href="#work">Work</a>
+      <a data-i18n="nav.services" href="#services">Services</a>
+      <a data-i18n="nav.prices" href="#prices">Prices</a>
+      <a data-i18n="nav.contact" href="#contact" class="nav__cta">Get a quote</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+    </div>
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero__copy">
+    <h1 data-i18n="hero.title">We get<br>small<br>businesses<br>seen.</h1>
+    <p data-i18n="hero.lead" class="lead">Websites, apps, animation and graphic design, all made by one studio.</p>
+    <p class="actions"><a class="btn btn--main" href="#contact" data-i18n="hero.cta">Get a quote</a><a class="btn" href="#work" data-i18n="hero.cta2">See our work</a></p>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="work__pin">
+    <div class="work__head">
+      <h2 data-i18n="work.title">One fox, six ideas</h2>
+      <p data-i18n="work.p">Concepts we made to show what we can do. They are not client orders.</p>
+    </div>
+    <ol class="work__list">
+      <li><button type="button" data-skin="gelato"><span class="work__name">Nuvola</span><span data-i18n="w.gelato.k" class="work__kind">Website for a gelato shop</span><span data-i18n="w.gelato.p" class="work__text">Flavours of the day, opening hours and the way to the counter.</span></button></li>
+      <li><button type="button" data-skin="kiln"><span class="work__name">Blue Kiln</span><span data-i18n="w.kiln.k" class="work__kind">Online shop for a potter</span><span data-i18n="w.kiln.p" class="work__text">Every cup turns in 3D before it goes into the basket.</span></button></li>
+      <li><button type="button" data-skin="verdant"><span class="work__name">Overgrown</span><span data-i18n="w.verdant.k" class="work__kind">App for a gardener</span><span data-i18n="w.verdant.p" class="work__text">Clients book a visit and see what to water this week.</span></button></li>
+      <li><button type="button" data-skin="lumen"><span class="work__name">Night Shift</span><span data-i18n="w.lumen.k" class="work__kind">3D animation for a club</span><span data-i18n="w.lumen.p" class="work__text">A ten-second loop for the screen above the door.</span></button></li>
+      <li><button type="button" data-skin="paper"><span class="work__name">Papertail</span><span data-i18n="w.paper.k" class="work__kind">2D animation for a book</span><span data-i18n="w.paper.p" class="work__text">A folded fox tells the story in thirty seconds.</span></button></li>
+      <li><button type="button" data-skin="halo"><span class="work__name">Chromatic</span><span data-i18n="w.halo.k" class="work__kind">Identity for a barber</span><span data-i18n="w.halo.p" class="work__text">Logo, window, price list and cards in liquid metal.</span></button></li>
+    </ol>
+  </div>
+</section>
+
+<section class="services">
+  <div class="services__in" id="services">
+    <h2 data-i18n="services.title">What we do</h2>
+    <dl>
+      <div><dt data-i18n="s.web.t">Websites</dt><dd data-i18n="s.web.p">Online shops, landing pages and full company sites that open fast on any phone.</dd></div>
+      <div><dt data-i18n="s.app.t">Apps</dt><dd data-i18n="s.app.p">Booking, orders and loyalty cards for iPhone and Android.</dd></div>
+      <div><dt data-i18n="s.d3.t">3D animation</dt><dd data-i18n="s.d3.p">Products, places and characters that do not exist yet. The fox on this page is ours.</dd></div>
+      <div><dt data-i18n="s.d2.t">2D animation</dt><dd data-i18n="s.d2.p">Short films that explain what you do, for your site and social networks.</dd></div>
+      <div><dt data-i18n="s.gfx.t">Graphic design</dt><dd data-i18n="s.gfx.p">Logos, signs, menus, packaging and everything you print.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="prices" id="prices">
+  <div class="container">
+    <div class="prices__head"><h2 data-i18n="prices.title">Prices you see before you ask</h2>
+    <p data-i18n="prices.p">Each price is the starting point. The quote gives the exact sum before any work begins.</p></div>
+    <ul class="table">
+      <li><span class="table__name" data-i18n="p.web.t">Websites</span><span class="table__what" data-i18n="p.web.w">Design, texts in two languages, launch</span><span class="table__sum" data-i18n="p.web.s">from <mark>[€ …]</mark></span></li>
+      <li><span class="table__name" data-i18n="p.app.t">Apps</span><span class="table__what" data-i18n="p.app.w">Design, development, store release</span><span class="table__sum" data-i18n="p.app.s">from <mark>[€ …]</mark></span></li>
+      <li><span class="table__name" data-i18n="p.d3.t">3D animation</span><span class="table__what" data-i18n="p.d3.w">Model, light, animation, final video</span><span class="table__sum" data-i18n="p.d3.s">from <mark>[€ …]</mark></span></li>
+      <li><span class="table__name" data-i18n="p.d2.t">2D animation</span><span class="table__what" data-i18n="p.d2.w">Script, drawings, animation, sound</span><span class="table__sum" data-i18n="p.d2.s">from <mark>[€ …]</mark></span></li>
+      <li><span class="table__name" data-i18n="p.gfx.t">Graphic design</span><span class="table__what" data-i18n="p.gfx.w">Sketches, final files, print-ready set</span><span class="table__sum" data-i18n="p.gfx.s">from <mark>[€ …]</mark></span></li>
+    </ul>
+    <h2 data-i18n="steps.title" class="steps__title">How it goes</h2>
+    <ol class="steps">
+      <li><h3 data-i18n="st0.t">You write to us</h3><p data-i18n="st0.p">Say what you do and what you want to change. Two lines are enough.</p></li>
+      <li><h3 data-i18n="st1.t">We send a quote</h3><p data-i18n="st1.p">A fixed list of what you get and what it costs.</p></li>
+      <li><h3 data-i18n="st2.t">You see it grow</h3><p data-i18n="st2.p">We show pictures at every step, and you say what to change.</p></li>
+      <li><h3 data-i18n="st3.t">We launch</h3><p data-i18n="st3.p">Your site, app or film goes out into the world.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact__in">
+    <h2 data-i18n="contact.title">Tell us what you need</h2>
+    <form id="contactForm" class="form" novalidate>
+      <label><span data-i18n="form.name">Name</span><input name="name" required autocomplete="name"></label>
+      <label><span data-i18n="form.email">E-mail</span><input name="email" type="email" required autocomplete="email"></label>
+      <label class="wide"><span data-i18n="form.msg">Your project</span><textarea name="message" rows="4" required></textarea></label>
+      <label class="check wide"><input type="checkbox" name="consent" required><span data-i18n="form.consent">Use my data only to answer this request.</span></label>
+      <button class="btn btn--main" type="submit" data-i18n="form.send">Send the request</button>
+      <p id="formStatus" role="status"></p>
+    </form>
+  </div>
+  <footer class="footer">
+    <p>© 2026 BlackFoxArts</p>
+    <p><a href="#" data-open="legal" data-i18n="f.legal">Legal notice</a><a href="#" data-open="privacy" data-i18n="f.privacy">Privacy policy</a></p>
+  </footer>
+</section>
+</main>
+
+<dialog class="modal" id="legal"><button class="modal__close" type="button" aria-label="Close">×</button>
+  <div class="modal__body" data-i18n="legal.html"><h2>Legal notice</h2><p>Publisher: <mark>[company, address, registration number]</mark></p><p>Hosting: <mark>[host name, address, phone]</mark></p></div></dialog>
+<dialog class="modal" id="privacy"><button class="modal__close" type="button" aria-label="Close">×</button>
+  <div class="modal__body" data-i18n="privacy.html"><h2>Privacy policy</h2><p>The data you send in the form is used only to answer you. Contact for your data: <mark>[e-mail]</mark></p><h3>Visit statistics</h3><p>This site uses no cookies. Three anonymous monthly counters (people, visits, time) are kept by the Abacus service (abacus.jasoncameron.dev). As with any request on the Internet, your IP address is visible to it, but we do not receive it.</p><label class="optout"><input type="checkbox" id="statsOptOut"> Do not count my visits</label></div></dialog>
+
+<script src="js/texts.js"></script>
+<script src="js/main.js"></script>
+<script src="js/fox.js"></script>
+<script src="js/stats.js" defer></script>
+</body>
+</html>
