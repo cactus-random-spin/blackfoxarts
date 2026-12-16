@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/theme.css">
-<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&window.WebGL2RenderingContext)document.documentElement.classList.add('gl')</script>
+<script>(function(c,on){try{if(/[?&]motion/.test(location.search))localStorage.setItem('motion',1);on=localStorage.getItem('motion')}catch(e){}if(window.WebGL2RenderingContext)c.add(on||/[?&]motion/.test(location.search)||!matchMedia('(prefers-reduced-motion:reduce)').matches?'gl':'still')})(document.documentElement.classList)</script>
 </head>
 <body>
 <canvas id="stage" aria-hidden="true"></canvas>
@@ -42,6 +42,7 @@
     <h1 data-i18n="hero.title">Make your small business impossible to miss</h1>
     <p data-i18n="hero.lead">Websites, apps, 3D and 2D animation, graphic design: one studio makes it all.</p>
     <a data-i18n="hero.cta" class="btn btn--main" href="#contact">Get a quote</a>
+    <a data-i18n="hero.play" class="btn btn--play" href="?motion">Play the animation</a>
   </div>
   <div class="slot hero__slot" data-pose="head" aria-hidden="true"><img class="hero__fox" src="assets/fox/head.webp" width="1900" height="1500" alt="" loading="lazy"></div>
 </section>

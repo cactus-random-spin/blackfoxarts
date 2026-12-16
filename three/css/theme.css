@@ -143,3 +143,7 @@ mark{background:var(--lilac);padding:0 .1em}
   .gl .hero__slot{position:absolute;margin:0;height:auto;width:46%}.gl .hero p{font-size:18px}
   .gl .services__pin{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;padding-bottom:0;gap:20px}.gl .services__pin .slot{order:0;height:90%;margin:0}.gl .services h2{display:none}.gl .services h3{font-size:22px}.gl .services li{padding:2px 0}
 }
+/* the phone asks for less motion: the page stands still and offers to start the shards (.still, or the link ?motion) */
+.btn--play{display:none;background:var(--lilac);color:var(--ink);margin:12px 0 0}.still .hero .btn--main{margin-right:14px}.w i{font-style:normal}.still .btn--play{display:inline-flex}
+@media(max-width:520px){.still .hero .btn--main{margin-right:0}}
+.why{position:fixed;left:0;right:0;bottom:0;z-index:60;margin:0;padding:14px var(--x);background:var(--ink);color:#fff;font-size:18px}

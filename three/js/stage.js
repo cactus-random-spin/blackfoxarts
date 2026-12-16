@@ -1,9 +1,13 @@
 /* The shards: 2200 triangles that build the fox and every object, and the dust around them. Figures sit in the .slot boxes of the page. */
 (function () {
   'use strict';
-  const root = document.documentElement; if (!root.classList.contains('gl')) return;
+  const root = document.documentElement;
+  /* no shards on this device: the still page; a visitor who asked for them (?motion) is told why */
+  const fail = why => { root.classList.remove('gl'); if (!/[?&]motion/.test(location.search)) return; const p = document.createElement('p'); p.className = 'why'; p.textContent = 'No 3D on this device: ' + String(why).slice(0, 160); document.body.append(p); };
+  if (!root.classList.contains('gl')) return window.WebGL2RenderingContext ? 0 : fail('WebGL 2 is missing');
   const cv = document.getElementById('stage'), gl = cv.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'high-performance' }), D = window.SHAPES;
-  if (!gl || !D) { root.classList.remove('gl'); return; }
+  if (!gl || !D) return fail(D ? 'WebGL 2 is off' : 'the shapes did not load');
+  let lost = false; cv.addEventListener('webglcontextlost', () => { lost = true; fail('the graphics were stopped'); });
   const $$ = s => [...document.querySelectorAll(s)], N = D.n, bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), mix = (a, b, t) => a + (b - a) * t, cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = x => { x = cl(x); return x * x * (3 - 2 * x); };
 
   /* shaders */
@@ -83,7 +87,7 @@ precision highp float; in vec2 vQ; uniform vec2 uFloor; uniform float uSplit; ou
     gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p));
     const u = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name; u[n] = gl.getUniformLocation(p, n); } return { p, u };
   }
-  let main, dust, shade; try { main = prog(VS, FS); dust = prog(PV, PF); shade = prog(SV, SF); } catch (e) { console.warn(e.message); root.classList.remove('gl'); return; }
+  let main, dust, shade; try { main = prog(VS, FS); dust = prog(PV, PF); shade = prog(SV, SF); } catch (e) { console.warn(e.message); return fail(e.message); }
 
   /* shapes: 16 bytes a vertex = position 3+1, centre 3, ambient light, colour */
   const pos = new Int16Array(bytes(D.pos).buffer), ao = bytes(D.ao), col = bytes(D.col), names = [...D.names, 'cloud'], bufs = {};
@@ -150,7 +154,7 @@ precision highp float; in vec2 vQ; uniform vec2 uFloor; uniform float uSplit; ou
     return { k, x: b.x - (p.x || 0) * k * (small && st.pose === 'head' ? 1.25 : 1), y: b.y + (p.y || 0) * k - bob * k, R: R(yaw, pitch, p.roll), sh: p.sh, b };
   }
   function frame(now) {
-    requestAnimationFrame(frame); if (document.hidden) { last = now; return; }
+    if (lost) return; requestAnimationFrame(frame); if (document.hidden) { last = now; return; }
     const raw = now - last, dt = Math.min(.05, raw / 1000), time = (now - t0) / 1000; last = now;
     /* a busy computer gets fewer pixels, not fewer frames */
     if (raw < 200) { slow = mix(slow, raw, .05); if (++seen > 70 && slow > 21 && cap > 1) { cap = Math.max(1, cap - .35); size(); seen = 0; } }

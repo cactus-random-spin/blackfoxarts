@@ -11,6 +11,7 @@ window.SITE = {
     "hero.title": "Votre entreprise, impossible à manquer",
     "hero.lead": "Sites, applis, animation 3D et 2D, graphisme : un seul studio fait tout.",
     "hero.cta": "Demander un devis",
+    "hero.play": "Lancer l’animation",
     "services.title": "Ce que nous créons",
     "s.web": "Sites web",
     "p.web": "dès <mark>[€ …]</mark>",
