@@ -1,4 +1,4 @@
-/* The shards: 2200 triangles that build the fox and every object, and the dust around them. Figures sit in the .slot boxes of the page. */
+/* The shards: 2600 triangles that build the fox and every object, and the dust around them. Figures sit in the .slot boxes of the page. */
 (function () {
   'use strict';
   const root = document.documentElement;
@@ -13,7 +13,7 @@
   /* shaders */
   const COMMON = `#version 300 es
 precision highp float;
-uniform vec2 uRes; uniform vec4 uPlace; uniform vec2 uMouse; uniform float uTime, uPush, uSplit, uBurst;
+uniform vec2 uRes; uniform vec4 uPlace; uniform vec2 uMouse; uniform float uTime, uPush, uBurst; uniform vec2 uBand;
 vec3 spin(vec3 v, vec3 k, float a){ float c=cos(a), s=sin(a); return v*c + cross(k,v)*s + k*dot(k,v)*(1.-c); }
 vec3 hash3(float n){ return fract(sin(vec3(n,n+17.3,n+41.7)*vec3(12.9898,78.233,37.719))*43758.5453); }
 vec4 project(vec3 p){ float w=max(.25,(6.-p.z)/6.); return vec4(p.xy*uPlace.zw + uPlace.xy*w, -p.z*.16*w, w); }
@@ -41,25 +41,26 @@ void main(){
 }`;
   const FS = `#version 300 es
 precision highp float;
-in vec3 vP; in float vO; flat in float vKa, vKb, vE; uniform vec2 uLight; uniform float uSplit; out vec4 o;
-vec3 base(float k, bool night){
-  if(k<.5) return night ? vec3(.50,.40,.98) : vec3(.010,.010,.014);
-  if(k<1.5) return vec3(.50,.40,.98);
-  if(k<2.5) return vec3(.88,.87,.92);
-  return night ? vec3(.30,.24,.62) : vec3(.115,.11,.145);
+in vec3 vP; in float vO; flat in float vKa, vKb, vE; uniform vec2 uLight; uniform vec2 uBand; out vec4 o;
+/* 0 black 1 gold 2 white 3 dark bronze; on the gold band the gold shards turn white */
+vec3 base(float k, bool gold){
+  if(k<.5) return vec3(.020,.019,.021);
+  if(k<1.5) return gold ? vec3(.90,.87,.80) : vec3(.80,.47,.065);
+  if(k<2.5) return vec3(.88,.87,.84);
+  return vec3(.060,.046,.030);
 }
 float box(vec3 r, vec3 d, float a, float b){ return smoothstep(a,b,dot(r,normalize(d))); }
 vec3 room(vec3 r){
-  vec3 c=mix(vec3(.010,.010,.014),vec3(.085,.085,.11),smoothstep(-.6,1.,r.y));
+  vec3 c=mix(vec3(.010,.010,.014),vec3(.085,.082,.08),smoothstep(-.6,1.,r.y));
   c+=vec3(1.9,1.9,2.)*box(r,vec3(-.75+uLight.x*.6,.85+uLight.y*.4,.45),.80,.99);
   c+=vec3(2.6)*box(r,vec3(.80,.75,-.35),.80,.97);
-  c+=vec3(.74,.62,1.35)*box(r,vec3(.9+uLight.x*.5,-.05+uLight.y*.4,.75),.82,.99);
-  c+=vec3(.20,.19,.28)*box(r,vec3(-.9,-.25,.5),.72,1.);
+  c+=vec3(.72,.42,.085)*box(r,vec3(.9+uLight.x*.5,-.05+uLight.y*.4,.75),.82,.99);
+  c+=vec3(.30,.18,.05)*box(r,vec3(-.9,-.25,.5),.72,1.);
   return c;
 }
 void main(){
   vec3 n=normalize(cross(dFdx(vP),dFdy(vP))), v=normalize(vec3(0,0,6.)-vP); if(dot(n,v)<0.) n=-n;
-  bool night=gl_FragCoord.y<uSplit; vec3 b=mix(base(vKa,night),base(vKb,night),smoothstep(.35,.65,vE));
+  bool gold=gl_FragCoord.y>uBand.x && gl_FragCoord.y<uBand.y; vec3 b=mix(base(vKa,gold),base(vKb,gold),smoothstep(.35,.65,vE));
   vec3 r=reflect(-v,n); float fr=pow(1.-max(dot(n,v),0.),5.), ao=vO*vO;
   float key=max(dot(n,normalize(vec3(-.55+uLight.x*.4,.75,.62))),0.), fill=max(dot(n,normalize(vec3(.8,.1,.6))),0.);
   vec3 c=b*(key*.78+fill*.22+.26)*mix(.35,1.,ao) + room(r)*mix(.17,.75,fr)*mix(.12,1.,ao);
@@ -77,11 +78,11 @@ void main(){
   vec3 o=spin(vec3(aV*size,0.),ax,uTime*(.4+h.x*1.3)+h.y*6.3+f*3.); vK=h.x; vC=vec3(h.y); gl_Position=project(c+o);
 }`;
   const PF = `#version 300 es
-precision highp float; flat in float vK; in vec3 vC; uniform float uSplit; out vec4 o;
-void main(){ bool n=gl_FragCoord.y<uSplit; o=vec4(vK>.80 ? vec3(1.) : vK>.48 ? (n?vec3(.93,.91,1.):vec3(.55,.44,.98)) : (n?vec3(.72,.66,1.):vec3(.075,.07,.10)),1.); }`;
+precision highp float; flat in float vK; in vec3 vC; uniform vec2 uBand; out vec4 o;
+void main(){ bool n=gl_FragCoord.y>uBand.x && gl_FragCoord.y<uBand.y; o=vec4(vK>.86 ? vec3(1.) : vK>.40 ? (n?vec3(.05,.04,.03):vec3(.93,.72,.25)) : (n?vec3(.16,.11,.03):vec3(.52,.37,.12)),1.); }`;
   const SV = COMMON + `layout(location=0) in vec2 aV; uniform vec2 uFloor; out vec2 vQ; void main(){ vQ=aV; gl_Position=project(vec3(aV.x*1.9+.1,uFloor.x+aV.y*.34,aV.y*-.6)); gl_Position.z=.9*gl_Position.w; }`;
   const SF = `#version 300 es
-precision highp float; in vec2 vQ; uniform vec2 uFloor; uniform float uSplit; out vec4 o; void main(){ float d=dot(vQ,vQ), a=(exp(-d*5.)-exp(-5.))*uFloor.y; if(gl_FragCoord.y<uSplit) a=0.; o=vec4(vec3(.06,.05,.12)*a,a); }`;
+precision highp float; in vec2 vQ; uniform vec2 uFloor; uniform vec2 uBand; out vec4 o; void main(){ float d=dot(vQ,vQ), a=(exp(-d*5.)-exp(-5.))*uFloor.y; if(gl_FragCoord.y<uBand.x || gl_FragCoord.y>uBand.y) a=0.; o=vec4(vec3(.10,.06,.0)*a,a); }`;
   function prog(v, f) {
     const p = gl.createProgram(); [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]].forEach(([t, s]) => { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(h)); gl.attachShader(p, h); });
     gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p));
@@ -115,18 +116,19 @@ precision highp float; in vec2 vQ; uniform vec2 uFloor; uniform float uSplit; ou
   /* how each figure sits in its slot: turn, tilt, size, centre, floor shadow */
   const POSE = {
     head: { s: 'fox', yaw: -84, pitch: 3, size: 1.98, x: -.30, y: .50, sh: 0, sway: 5 },
-    web: { s: 'laptop', yaw: -27, pitch: 13, size: .98, sh: .5, sway: 9 },
-    app: { s: 'phone', yaw: -28, pitch: 5, size: 1.06, roll: 5, sh: 0, sway: 11 },
-    d3: { s: 'bottle', yaw: -24, pitch: 10, size: 1.04, sh: .5, sway: 16 },
-    d2: { s: 'clapper', yaw: -24, pitch: 5, size: .90, sh: .42, sway: 9 },
-    gfx: { s: 'mark', yaw: -20, pitch: 3, size: .98, sh: 0, sway: 13 },
+    photo: { s: 'camera', yaw: -24, pitch: 9, size: 1.04, sh: 0, sway: 12 },
+    video: { s: 'clapper', yaw: -24, pitch: 5, size: .90, sh: 0, sway: 9 },
+    audio: { s: 'mic', yaw: -26, pitch: 4, size: 1.08, sh: 0, sway: 14 },
+    brand: { s: 'mark', yaw: -10, pitch: 0, size: 1.1, sh: 0, sway: 15 },
+    web: { s: 'laptop', yaw: -27, pitch: 13, size: .98, sh: 0, sway: 9 },
+    d3: { s: 'bottle', yaw: -24, pitch: 10, size: 1.04, sh: 0, sway: 16 },
     full: { s: 'fox', yaw: -100, pitch: 5, size: 1.0, sh: .55, sway: 3 },
     send: { s: 'plane', yaw: 122, pitch: 24, size: 1.0, roll: 4, sh: 0, sway: 5 }
   };
   const R = (yaw, pitch, roll) => { const r = Math.PI / 180, [a, b, c] = [yaw * r, pitch * r, (roll || 0) * r], [ca, sa, cb, sb, cc, sc] = [Math.cos(a), Math.sin(a), Math.cos(b), Math.sin(b), Math.cos(c), Math.sin(c)];
     /* roll * pitch * yaw, column-major */ const m = [[ca, 0, sa], [sb * sa, cb, -sb * ca], [-cb * sa, sb, cb * ca]], q = [[cc * m[0][0] - sc * m[1][0], cc * m[0][1] - sc * m[1][1], cc * m[0][2] - sc * m[1][2]], [sc * m[0][0] + cc * m[1][0], sc * m[0][1] + cc * m[1][1], sc * m[0][2] + cc * m[1][2]], m[2]]; return [q[0][0], q[1][0], q[2][0], q[0][1], q[1][1], q[2][1], q[0][2], q[1][2], q[2][2]]; };
 
-  const slots = $$('.slot').map(el => ({ el, sec: el.closest('section') })), night = document.querySelector('.contact'), list = document.querySelector('.services'), items = $$('.services li');
+  const slots = $$('.slot').map(el => ({ el, sec: el.closest('section') })), goldBox = document.querySelector('.steps'), list = document.querySelector('.services'), items = $$('.services li');
   let W = 0, H = 0, dpr = 1, cap = 1.75, T = 1, dur = 1, amp = 1, from = null, to = null, want = null, sc = scrollY, vel = 0, burst = 0, fly = -1, t0 = performance.now(), last = t0, slow = 0, seen = 0, turn = 0;
   const mouse = { x: 0, y: 0, tx: 0, ty: 0, on: 0, ton: 0, px: 9, py: 9 };
   const size = () => { W = innerWidth; H = cv.clientHeight; dpr = Math.min(devicePixelRatio || 1, cap); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); };
@@ -164,9 +166,9 @@ precision highp float; in vec2 vQ; uniform vec2 uFloor; uniform float uSplit; ou
     if (T < 1) T = Math.min(1, T + dt / dur * (want ? 2.6 : 1));
     burst = mix(burst, T < 1 ? Math.sin(Math.PI * T) * amp : 0, .12);
     const A = place(from, box(from.slot), time), B = place(to, box(to.slot), time), m = from.s === 'cloud' ? 1 : sm(T * 1.15), k = mix(A.k, B.k, m), x = mix(A.x, B.x, m), y = mix(A.y, B.y, m);
-    const split = H - night.getBoundingClientRect().top, P = [x / W * 2 - 1, 1 - y / H * 2, 2 * k / W, 2 * k / H];
+    const gb = goldBox.getBoundingClientRect(), P = [x / W * 2 - 1, 1 - y / H * 2, 2 * k / W, 2 * k / H];
     gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); root.classList.add('live');
-    const set = g => { gl.useProgram(g.p); const u = g.u; gl.uniform2f(u.uRes, W, H); gl.uniform4f(u.uPlace, ...P); gl.uniform2f(u.uMouse, mouse.px, mouse.py); gl.uniform1f(u.uTime, time); gl.uniform1f(u.uPush, mouse.on); gl.uniform1f(u.uSplit, split * dpr); gl.uniform1f(u.uBurst, burst); return u; };
+    const set = g => { gl.useProgram(g.p); const u = g.u; gl.uniform2f(u.uRes, W, H); gl.uniform4f(u.uPlace, ...P); gl.uniform2f(u.uMouse, mouse.px, mouse.py); gl.uniform1f(u.uTime, time); gl.uniform1f(u.uPush, mouse.on); gl.uniform2f(u.uBand, (H - gb.bottom) * dpr, (H - gb.top) * dpr); gl.uniform1f(u.uBurst, burst); return u; };
     let u = set(shade); const land = sm((T - .72) / .28), sh = from.s === to.s ? mix(A.sh, B.sh, m) : T < .72 ? A.sh * (1 - sm(T * 4)) : B.sh * land;
     if (sh > .01) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.disable(gl.DEPTH_TEST); gl.uniform2f(u.uFloor, (T < .72 ? from : to).pose === 'web' ? -.66 : -1.02, sh * .8); gl.bindVertexArray(sv); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.disable(gl.BLEND); }
     gl.enable(gl.DEPTH_TEST);
