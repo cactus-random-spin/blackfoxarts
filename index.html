@@ -9,7 +9,7 @@
 <meta name="robots" content="noindex, nofollow">
 <!-- id of the visit counters (js/stats.js, stats.html, scripts/archive-stats.mjs) -->
 <meta name="stats-id" content="blackfoxarts-5nxek">
-<meta name="theme-color" content="#0b1f27">
+<meta name="theme-color" content="#f3f5f2">
 <meta property="og:title" content="BlackFoxArts">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -18,14 +18,22 @@
 <link rel="stylesheet" href="css/theme.css">
 </head>
 <body>
-<canvas id="stage" aria-hidden="true"></canvas>
+<div class="intro" id="intro" aria-hidden="true">
+  <i class="intro__half"></i><i class="intro__half"></i>
+  <div class="intro__logo">
+    <svg viewBox="0 0 48 48"><path class="intro__fill" d="M5 3 17 13.5h14L43 3l3 25-14 8-8 9-8-9-14-8z"/><path class="intro__line" pathLength="1" d="M24 45 16 36 2 28 5 3 17 13.5H24"/><path class="intro__line" pathLength="1" d="M24 45 32 36 46 28 43 3 31 13.5H24"/><path class="intro__eye" d="m12 24 9 4.5-6 1.2z"/><path class="intro__eye" d="M36 24l-9 4.5 6 1.2z"/></svg>
+    <p><span style="--i:0">B</span><span style="--i:1">l</span><span style="--i:2">a</span><span style="--i:3">c</span><span style="--i:4">k</span><span style="--i:5">F</span><span style="--i:6">o</span><span style="--i:7">x</span><span style="--i:8">A</span><span style="--i:9">r</span><span style="--i:10">t</span><span style="--i:11">s</span></p>
+  </div>
+</div>
+<script>(function(){var r=document.documentElement,s;try{s=sessionStorage.getItem('intro')}catch(e){}if(s||/nointro/.test(location.search)||location.hash||matchMedia('(prefers-reduced-motion:reduce)').matches)r.classList.add('no-intro')})()</script>
+
 <header class="header">
   <div class="header__inner">
     <a class="brand" href="#top"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M5 3 17 13.5h14L43 3l3 25-14 8-8 9-8-9-14-8z"/><path class="eye" d="m12 24 9 4.5-6 1.2zM36 24l-9 4.5 6 1.2z"/></svg>BlackFoxArts</a>
     <nav class="nav" id="nav" aria-label="Menu">
-      <a data-i18n="nav.work" href="#work">Work</a>
-      <a data-i18n="nav.services" href="#services">Services</a>
-      <a data-i18n="nav.prices" href="#prices">Prices</a>
+      <a data-i18n="nav.fox" href="#coats">Our 3D fox</a>
+      <a data-i18n="nav.services" href="#services">Services and prices</a>
+      <a data-i18n="nav.steps" href="#steps">How it works</a>
       <a data-i18n="nav.contact" href="#contact" class="nav__cta">Get a quote</a>
     </nav>
     <div class="lang" role="group" aria-label="Language">
@@ -38,80 +46,68 @@
 
 <main id="top">
 <section class="hero">
-  <div class="hero__copy">
-    <h1 data-i18n="hero.title">We get<br>small<br>businesses<br>seen.</h1>
+  <div class="hero__fox" id="fox" aria-hidden="true">
+    <picture><source media="(max-width:860px),(max-aspect-ratio:1/1)" srcset="assets/fox/phone/a_00.webp"><img src="assets/fox/desk/a_00.webp" width="1600" height="1000" alt="" fetchpriority="high"></picture>
+    <img class="hero__light" data-light="L" data-src="assets/fox/desk/l_L.webp" width="1600" height="1000" alt=""><img class="hero__light" data-light="R" data-src="assets/fox/desk/l_R.webp" width="1600" height="1000" alt="">
+  </div>
+  <div class="hero__copy container">
+    <h1 data-i18n="hero.title">We get small<br>businesses<br>seen</h1>
     <p data-i18n="hero.lead" class="lead">Websites, apps, animation and graphic design, all made by one studio.</p>
-    <p class="actions"><a class="btn btn--main" href="#contact" data-i18n="hero.cta">Get a quote</a><a class="btn" href="#work" data-i18n="hero.cta2">See our work</a></p>
+    <p class="actions"><a data-i18n="hero.cta" class="btn btn--main" href="#contact">Get a quote</a><a data-i18n="hero.cta2" class="btn" href="#services">See the prices</a></p>
   </div>
 </section>
 
-<section class="work" id="work">
-  <div class="work__pin">
-    <div class="work__head">
-      <h2 data-i18n="work.title">One fox, six ideas</h2>
-      <p data-i18n="work.p">Concepts we made to show what we can do. They are not client orders.</p>
-    </div>
-    <ol class="work__list">
-      <li><button type="button" data-skin="gelato"><span class="work__name">Nuvola</span><span data-i18n="w.gelato.k" class="work__kind">Website for a gelato shop</span><span data-i18n="w.gelato.p" class="work__text">Flavours of the day, opening hours and the way to the counter.</span></button></li>
-      <li><button type="button" data-skin="kiln"><span class="work__name">Blue Kiln</span><span data-i18n="w.kiln.k" class="work__kind">Online shop for a potter</span><span data-i18n="w.kiln.p" class="work__text">Every cup turns in 3D before it goes into the basket.</span></button></li>
-      <li><button type="button" data-skin="verdant"><span class="work__name">Overgrown</span><span data-i18n="w.verdant.k" class="work__kind">App for a gardener</span><span data-i18n="w.verdant.p" class="work__text">Clients book a visit and see what to water this week.</span></button></li>
-      <li><button type="button" data-skin="lumen"><span class="work__name">Night Shift</span><span data-i18n="w.lumen.k" class="work__kind">3D animation for a club</span><span data-i18n="w.lumen.p" class="work__text">A ten-second loop for the screen above the door.</span></button></li>
-      <li><button type="button" data-skin="paper"><span class="work__name">Papertail</span><span data-i18n="w.paper.k" class="work__kind">2D animation for a book</span><span data-i18n="w.paper.p" class="work__text">A folded fox tells the story in thirty seconds.</span></button></li>
-      <li><button type="button" data-skin="halo"><span class="work__name">Chromatic</span><span data-i18n="w.halo.k" class="work__kind">Identity for a barber</span><span data-i18n="w.halo.p" class="work__text">Logo, window, price list and cards in liquid metal.</span></button></li>
-    </ol>
+<section class="coats" id="coats" data-coat="gelato">
+  <div class="coats__pic" aria-hidden="true"><img class="coats__a" data-src="assets/fox/desk/s_gelato.webp" width="1600" height="1000" alt=""><img class="coats__b" width="1600" height="1000" alt=""></div>
+  <div class="coats__copy container">
+    <h2 data-i18n="coats.title">One fox,<br>any material</h2>
+    <p data-i18n="coats.p">We modelled this fox in 3D, hair by hair. Pick a material and it changes its coat. Your product can do the same.</p>
+    <div class="coats__list"><button data-i18n="c.fox" type="button" data-skin="fox" aria-pressed="false">Fur</button><button data-i18n="c.gelato" type="button" data-skin="gelato" aria-pressed="true">Ice cream</button><button data-i18n="c.kiln" type="button" data-skin="kiln" aria-pressed="false">Porcelain</button><button data-i18n="c.verdant" type="button" data-skin="verdant" aria-pressed="false">Garden</button><button data-i18n="c.lumen" type="button" data-skin="lumen" aria-pressed="false">Neon</button><button data-i18n="c.paper" type="button" data-skin="paper" aria-pressed="false">Paper</button><button data-i18n="c.halo" type="button" data-skin="halo" aria-pressed="false">Chrome</button></div>
   </div>
 </section>
 
-<section class="services">
-  <div class="services__in" id="services">
-    <h2 data-i18n="services.title">What we do</h2>
-    <dl>
-      <div><dt data-i18n="s.web.t">Websites</dt><dd data-i18n="s.web.p">Online shops, landing pages and full company sites that open fast on any phone.</dd></div>
-      <div><dt data-i18n="s.app.t">Apps</dt><dd data-i18n="s.app.p">Booking, orders and loyalty cards for iPhone and Android.</dd></div>
-      <div><dt data-i18n="s.d3.t">3D animation</dt><dd data-i18n="s.d3.p">Products, places and characters that do not exist yet. The fox on this page is ours.</dd></div>
-      <div><dt data-i18n="s.d2.t">2D animation</dt><dd data-i18n="s.d2.p">Short films that explain what you do, for your site and social networks.</dd></div>
-      <div><dt data-i18n="s.gfx.t">Graphic design</dt><dd data-i18n="s.gfx.p">Logos, signs, menus, packaging and everything you print.</dd></div>
-    </dl>
-  </div>
-</section>
-
-<section class="prices" id="prices">
+<section class="services" id="services">
   <div class="container">
-    <div class="prices__head"><h2 data-i18n="prices.title">Prices you see before you ask</h2>
-    <p data-i18n="prices.p">Each price is the starting point. The quote gives the exact sum before any work begins.</p></div>
+    <div class="services__head"><h2 data-i18n="services.title">Services and prices</h2>
+    <p data-i18n="prices.p">Each price is the starting point. Your quote gives the exact sum before any work begins.</p></div>
     <ul class="table">
-      <li><span class="table__name" data-i18n="p.web.t">Websites</span><span class="table__what" data-i18n="p.web.w">Design, texts in two languages, launch</span><span class="table__sum" data-i18n="p.web.s">from <mark>[€ …]</mark></span></li>
-      <li><span class="table__name" data-i18n="p.app.t">Apps</span><span class="table__what" data-i18n="p.app.w">Design, development, store release</span><span class="table__sum" data-i18n="p.app.s">from <mark>[€ …]</mark></span></li>
-      <li><span class="table__name" data-i18n="p.d3.t">3D animation</span><span class="table__what" data-i18n="p.d3.w">Model, light, animation, final video</span><span class="table__sum" data-i18n="p.d3.s">from <mark>[€ …]</mark></span></li>
-      <li><span class="table__name" data-i18n="p.d2.t">2D animation</span><span class="table__what" data-i18n="p.d2.w">Script, drawings, animation, sound</span><span class="table__sum" data-i18n="p.d2.s">from <mark>[€ …]</mark></span></li>
-      <li><span class="table__name" data-i18n="p.gfx.t">Graphic design</span><span class="table__what" data-i18n="p.gfx.w">Sketches, final files, print-ready set</span><span class="table__sum" data-i18n="p.gfx.s">from <mark>[€ …]</mark></span></li>
+      <li><h3><span data-i18n="s.web.t">Websites</span></h3><p data-i18n="s.web.p">Company sites, landing pages and online shops, in two languages if you need them.</p><span data-i18n="p.web" class="table__sum">from <mark>[€ …]</mark></span></li>
+      <li><h3><span data-i18n="s.app.t">Apps</span></h3><p data-i18n="s.app.p">Booking, orders and loyalty cards for iPhone and Android.</p><span data-i18n="p.app" class="table__sum">from <mark>[€ …]</mark></span></li>
+      <li><h3><span data-i18n="s.d3.t">3D animation</span></h3><p data-i18n="s.d3.p">Your product, your place or a character, from the model to the finished film.</p><span data-i18n="p.d3" class="table__sum">from <mark>[€ …]</mark></span></li>
+      <li><h3><span data-i18n="s.d2.t">2D animation</span></h3><p data-i18n="s.d2.p">Short films that explain what you do, for your site and social networks.</p><span data-i18n="p.d2" class="table__sum">from <mark>[€ …]</mark></span></li>
+      <li><h3><span data-i18n="s.gfx.t">Graphic design</span></h3><p data-i18n="s.gfx.p">Logos, signs, menus, packaging and everything you print.</p><span data-i18n="p.gfx" class="table__sum">from <mark>[€ …]</mark></span></li>
     </ul>
-    <h2 data-i18n="steps.title" class="steps__title">How it goes</h2>
-    <ol class="steps">
+  </div>
+</section>
+
+<section class="steps" id="steps">
+  <div class="steps__fox" aria-hidden="true"><img src="assets/fox/desk/b_44.webp" width="1600" height="1000" alt="" loading="lazy"></div>
+  <div class="container"><div class="steps__in">
+    <h2 data-i18n="steps.title">How it works</h2>
+    <ol>
       <li><h3 data-i18n="st0.t">You write to us</h3><p data-i18n="st0.p">Say what you do and what you want to change. Two lines are enough.</p></li>
-      <li><h3 data-i18n="st1.t">We send a quote</h3><p data-i18n="st1.p">A fixed list of what you get and what it costs.</p></li>
+      <li><h3 data-i18n="st1.t">We send a quote</h3><p data-i18n="st1.p">A clear list of what you get and what it costs.</p></li>
       <li><h3 data-i18n="st2.t">You see it grow</h3><p data-i18n="st2.p">We show pictures at every step, and you say what to change.</p></li>
       <li><h3 data-i18n="st3.t">We launch</h3><p data-i18n="st3.p">Your site, app or film goes out into the world.</p></li>
     </ol>
-  </div>
+  </div></div>
 </section>
 
 <section class="contact" id="contact">
-  <div class="contact__in">
+  <div class="contact__fox" aria-hidden="true"><img src="assets/fox/desk/c_02.webp" width="1600" height="1000" alt="" loading="lazy"></div>
+  <div class="container"><div class="contact__in">
     <h2 data-i18n="contact.title">Tell us what you need</h2>
     <form id="contactForm" class="form" novalidate>
       <label><span data-i18n="form.name">Name</span><input name="name" required autocomplete="name"></label>
       <label><span data-i18n="form.email">E-mail</span><input name="email" type="email" required autocomplete="email"></label>
       <label class="wide"><span data-i18n="form.msg">Your project</span><textarea name="message" rows="4" required></textarea></label>
       <label class="check wide"><input type="checkbox" name="consent" required><span data-i18n="form.consent">Use my data only to answer this request.</span></label>
-      <button class="btn btn--main" type="submit" data-i18n="form.send">Send the request</button>
+      <button data-i18n="form.send" class="btn btn--main" type="submit">Send the request</button>
       <p id="formStatus" role="status"></p>
     </form>
   </div>
-  <footer class="footer">
-    <p>© 2026 BlackFoxArts</p>
-    <p><a href="#" data-open="legal" data-i18n="f.legal">Legal notice</a><a href="#" data-open="privacy" data-i18n="f.privacy">Privacy policy</a></p>
-  </footer>
+  <footer class="footer"><p>© 2026 BlackFoxArts</p><p><a data-i18n="f.legal" href="#" data-open="legal">Legal notice</a><a data-i18n="f.privacy" href="#" data-open="privacy">Privacy policy</a></p></footer>
+  </div>
 </section>
 </main>
 
@@ -122,7 +118,7 @@
 
 <script src="js/texts.js"></script>
 <script src="js/main.js"></script>
-<script src="js/fox.js"></script>
+<script src="js/look.js"></script>
 <script src="js/stats.js" defer></script>
 </body>
 </html>
