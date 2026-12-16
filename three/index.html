@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlackFoxArts: websites, apps and animation for small businesses</title>
+<meta name="description" content="Websites, apps, 3D and 2D animation and graphic design for small businesses, made by one studio.">
+<!-- Preview: closed to search engines. Remove this line and open robots.txt at launch. -->
+<meta name="robots" content="noindex, nofollow">
+<!-- id of the visit counters (js/stats.js, stats.html, scripts/archive-stats.mjs) -->
+<meta name="stats-id" content="blackfoxarts-5nxek-three">
+<meta name="theme-color" content="#e6e6ea">
+<meta property="og:title" content="BlackFoxArts">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+<header class="header">
+  <div class="header__inner">
+    <a class="brand" href="#top"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M5 3 17 13.5h14L43 3l3 25-14 8-8 9-8-9-14-8z"/><path class="eye" d="m12 24 9 4.5-6 1.2zM36 24l-9 4.5 6 1.2z"/></svg>BlackFoxArts</a>
+    <nav class="nav" id="nav" aria-label="Menu">
+      <a data-i18n="nav.services" href="#services">Services and prices</a>
+      <a data-i18n="nav.steps" href="#steps">How it works</a>
+      <a data-i18n="nav.contact" href="#contact">Contact</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+    </div>
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero__text">
+    <h1 data-i18n="hero.title">Websites, apps and animation for small businesses</h1>
+    <p data-i18n="hero.lead">One studio designs it, builds it and puts it online.</p>
+    <a data-i18n="hero.cta" class="btn btn--main" href="#contact">Get a quote</a>
+  </div>
+  <img class="hero__fox" src="assets/fox/head.webp" width="1900" height="1500" alt="" aria-hidden="true" fetchpriority="high">
+</section>
+
+<section class="services" id="services">
+  <h2 data-i18n="services.title">What we make</h2>
+  <ul>
+    <li><h3 data-i18n="s.web">Websites</h3><p data-i18n="s.web.p">Design, texts in two languages and launch. It works on every phone.</p><b data-i18n="p.web">from <mark>[€ …]</mark></b></li>
+    <li><h3 data-i18n="s.app">Apps</h3><p data-i18n="s.app.p">For iPhone and Android: bookings, orders, loyalty cards.</p><b data-i18n="p.app">from <mark>[€ …]</mark></b></li>
+    <li><h3 data-i18n="s.d3">3D animation</h3><p data-i18n="s.d3.p">Your product as a 3D model, lit and filmed from any angle.</p><b data-i18n="p.d3">from <mark>[€ …]</mark></b></li>
+    <li><h3 data-i18n="s.d2">2D animation</h3><p data-i18n="s.d2.p">Short drawn films that explain what you do.</p><b data-i18n="p.d2">from <mark>[€ …]</mark></b></li>
+    <li><h3 data-i18n="s.gfx">Graphic design</h3><p data-i18n="s.gfx.p">Logo, shop sign, menu, business cards, packaging.</p><b data-i18n="p.gfx">from <mark>[€ …]</mark></b></li>
+  </ul>
+  <p data-i18n="services.note" class="services__note">These are starting prices. Your quote gives the exact sum before any work begins.</p>
+</section>
+
+<section class="steps" id="steps">
+  <div class="steps__pic" aria-hidden="true"><img src="assets/fox/hero.webp" width="1700" height="1500" alt="" loading="lazy"></div>
+  <div class="steps__text">
+    <h2 data-i18n="steps.title">How it works</h2>
+    <ol>
+      <li><span aria-hidden="true">1</span><div><h3 data-i18n="st0.t">You write to us</h3><p data-i18n="st0.p">Two lines about your business are enough to begin.</p></div></li>
+      <li><span aria-hidden="true">2</span><div><h3 data-i18n="st1.t">You get a quote</h3><p data-i18n="st1.p">It says what we make, when it is ready and what it costs.</p></div></li>
+      <li><span aria-hidden="true">3</span><div><h3 data-i18n="st2.t">You see every step</h3><p data-i18n="st2.p">We send pictures as we work, and you tell us what to change.</p></div></li>
+      <li><span aria-hidden="true">4</span><div><h3 data-i18n="st3.t">You go online</h3><p data-i18n="st3.p">We publish the work and hand you all the files.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div>
+    <h2 data-i18n="contact.title">Tell us what you need</h2>
+    <p data-i18n="contact.p">We answer with a price or with a question. The quote is free.</p>
+  </div>
+  <form id="contactForm" class="form" novalidate>
+    <div class="form__two">
+      <label><span data-i18n="form.name">Name</span><input name="name" required autocomplete="name"></label>
+      <label><span data-i18n="form.email">E-mail</span><input name="email" type="email" required autocomplete="email"></label>
+    </div>
+    <label><span data-i18n="form.msg">Your project</span><textarea name="message" rows="5" required></textarea></label>
+    <label class="check"><input type="checkbox" name="consent" required><span data-i18n="form.consent">Use my data only to answer this request.</span></label>
+    <button data-i18n="form.send" class="btn btn--main" type="submit">Send the request</button>
+    <p id="formStatus" role="status"></p>
+  </form>
+</section>
+</main>
+
+<footer class="footer">
+  <p>© 2026 BlackFoxArts</p>
+  <p><a data-i18n="f.legal" href="#" data-open="legal">Legal notice</a><a data-i18n="f.privacy" href="#" data-open="privacy">Privacy policy</a></p>
+</footer>
+
+<dialog class="modal" id="legal"><button class="modal__close" type="button" aria-label="Close">×</button>
+  <div class="modal__body" data-i18n="legal.html"><h2>Legal notice</h2><p>Publisher: <mark>[company, address, registration number]</mark></p><p>Hosting: <mark>[host name, address, phone]</mark></p></div></dialog>
+<dialog class="modal" id="privacy"><button class="modal__close" type="button" aria-label="Close">×</button>
+  <div class="modal__body" data-i18n="privacy.html"><h2>Privacy policy</h2><p>The data you send in the form is used only to answer you. Contact for your data: <mark>[e-mail]</mark></p><h3>Visit statistics</h3><p>This site uses no cookies. Three anonymous monthly counters (people, visits, time) are kept by the Abacus service (abacus.jasoncameron.dev). As with any request on the Internet, your IP address is visible to it, but we do not receive it.</p><label class="optout"><input type="checkbox" id="statsOptOut"> Do not count my visits</label></div></dialog>
+
+<script src="js/texts.js"></script>
+<script src="js/main.js"></script>
+<script src="js/stats.js" defer></script>
+</body>
+</html>
