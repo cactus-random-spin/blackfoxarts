@@ -16,8 +16,10 @@
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/theme.css">
+<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&window.WebGL2RenderingContext)document.documentElement.classList.add('gl')</script>
 </head>
 <body>
+<canvas id="stage" aria-hidden="true"></canvas>
 <header class="header">
   <div class="header__inner">
     <a class="brand" href="#top"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M5 3 17 13.5h14L43 3l3 25-14 8-8 9-8-9-14-8z"/><path class="eye" d="m12 24 9 4.5-6 1.2zM36 24l-9 4.5 6 1.2z"/></svg>BlackFoxArts</a>
@@ -37,42 +39,48 @@
 <main id="top">
 <section class="hero">
   <div class="hero__text">
-    <h1 data-i18n="hero.title">Websites, apps and animation for small businesses</h1>
-    <p data-i18n="hero.lead">One studio designs it, builds it and puts it online.</p>
+    <h1 data-i18n="hero.title">Make your small business impossible to miss</h1>
+    <p data-i18n="hero.lead">Websites, apps, 3D and 2D animation, graphic design: one studio makes it all.</p>
     <a data-i18n="hero.cta" class="btn btn--main" href="#contact">Get a quote</a>
   </div>
-  <img class="hero__fox" src="assets/fox/head.webp" width="1900" height="1500" alt="" aria-hidden="true" fetchpriority="high">
+  <div class="slot hero__slot" data-pose="head" aria-hidden="true"><img class="hero__fox" src="assets/fox/head.webp" width="1900" height="1500" alt="" loading="lazy"></div>
 </section>
 
 <section class="services" id="services">
-  <h2 data-i18n="services.title">What we make</h2>
-  <ul>
-    <li><h3 data-i18n="s.web">Websites</h3><p data-i18n="s.web.p">Design, texts in two languages and launch. It works on every phone.</p><b data-i18n="p.web">from <mark>[€ …]</mark></b></li>
-    <li><h3 data-i18n="s.app">Apps</h3><p data-i18n="s.app.p">For iPhone and Android: bookings, orders, loyalty cards.</p><b data-i18n="p.app">from <mark>[€ …]</mark></b></li>
-    <li><h3 data-i18n="s.d3">3D animation</h3><p data-i18n="s.d3.p">Your product as a 3D model, lit and filmed from any angle.</p><b data-i18n="p.d3">from <mark>[€ …]</mark></b></li>
-    <li><h3 data-i18n="s.d2">2D animation</h3><p data-i18n="s.d2.p">Short drawn films that explain what you do.</p><b data-i18n="p.d2">from <mark>[€ …]</mark></b></li>
-    <li><h3 data-i18n="s.gfx">Graphic design</h3><p data-i18n="s.gfx.p">Logo, shop sign, menu, business cards, packaging.</p><b data-i18n="p.gfx">from <mark>[€ …]</mark></b></li>
-  </ul>
-  <p data-i18n="services.note" class="services__note">These are starting prices. Your quote gives the exact sum before any work begins.</p>
+  <div class="services__pin">
+    <div class="services__text">
+      <h2 data-i18n="services.title">What we make</h2>
+      <ul>
+        <li data-pose="web"><h3><button data-i18n="s.web" type="button">Websites</button></h3><b data-i18n="p.web">from <mark>[€ …]</mark></b><div class="more"><p data-i18n="s.web.p">We design it, write it in two languages and put it online. It looks right on every phone.</p></div></li>
+        <li data-pose="app"><h3><button data-i18n="s.app" type="button">Apps</button></h3><b data-i18n="p.app">from <mark>[€ …]</mark></b><div class="more"><p data-i18n="s.app.p">Bookings, orders and loyalty cards in your customers’ pockets, on iPhone and Android.</p></div></li>
+        <li data-pose="d3"><h3><button data-i18n="s.d3" type="button">3D animation</button></h3><b data-i18n="p.d3">from <mark>[€ …]</mark></b><div class="more"><p data-i18n="s.d3.p">We build your product in 3D, light it like a studio photo and film it from any angle.</p></div></li>
+        <li data-pose="d2"><h3><button data-i18n="s.d2" type="button">2D animation</button></h3><b data-i18n="p.d2">from <mark>[€ …]</mark></b><div class="more"><p data-i18n="s.d2.p">Short drawn films that explain what you do in under a minute.</p></div></li>
+        <li data-pose="gfx"><h3><button data-i18n="s.gfx" type="button">Graphic design</button></h3><b data-i18n="p.gfx">from <mark>[€ …]</mark></b><div class="more"><p data-i18n="s.gfx.p">A logo people remember, then the sign, the menu, the cards and the packaging.</p></div></li>
+      </ul>
+      <p data-i18n="services.note" class="services__note">These are starting prices. Your quote gives the exact sum before any work begins.</p>
+    </div>
+    <div class="slot" data-pose="service" aria-hidden="true"></div>
+  </div>
 </section>
 
 <section class="steps" id="steps">
-  <div class="steps__pic" aria-hidden="true"><img src="assets/fox/hero.webp" width="1700" height="1500" alt="" loading="lazy"></div>
+  <div class="steps__pic" aria-hidden="true"><div class="slot" data-pose="full"></div><img src="assets/fox/hero.webp" width="1700" height="1500" alt="" loading="lazy"></div>
   <div class="steps__text">
-    <h2 data-i18n="steps.title">How it works</h2>
+    <h2 data-i18n="steps.title">From first message to launch</h2>
     <ol>
-      <li><span aria-hidden="true">1</span><div><h3 data-i18n="st0.t">You write to us</h3><p data-i18n="st0.p">Two lines about your business are enough to begin.</p></div></li>
-      <li><span aria-hidden="true">2</span><div><h3 data-i18n="st1.t">You get a quote</h3><p data-i18n="st1.p">It says what we make, when it is ready and what it costs.</p></div></li>
-      <li><span aria-hidden="true">3</span><div><h3 data-i18n="st2.t">You see every step</h3><p data-i18n="st2.p">We send pictures as we work, and you tell us what to change.</p></div></li>
-      <li><span aria-hidden="true">4</span><div><h3 data-i18n="st3.t">You go online</h3><p data-i18n="st3.p">We publish the work and hand you all the files.</p></div></li>
+      <li><span aria-hidden="true">1</span><div><h3 data-i18n="st0.t">Write to us</h3><p data-i18n="st0.p">Two lines about your business are enough to begin.</p></div></li>
+      <li><span aria-hidden="true">2</span><div><h3 data-i18n="st1.t">Get your quote</h3><p data-i18n="st1.p">It says what we make, when it is ready and what it costs.</p></div></li>
+      <li><span aria-hidden="true">3</span><div><h3 data-i18n="st2.t">Watch it take shape</h3><p data-i18n="st2.p">We send pictures as we work, and you tell us what to change.</p></div></li>
+      <li><span aria-hidden="true">4</span><div><h3 data-i18n="st3.t">Go online</h3><p data-i18n="st3.p">We publish the work and hand you all the files.</p></div></li>
     </ol>
   </div>
 </section>
 
 <section class="contact" id="contact">
   <div>
-    <h2 data-i18n="contact.title">Tell us what you need</h2>
+    <h2 data-i18n="contact.title">What shall we build for you?</h2>
     <p data-i18n="contact.p">We answer with a price or with a question. The quote is free.</p>
+    <div class="slot" data-pose="send" aria-hidden="true"></div>
   </div>
   <form id="contactForm" class="form" novalidate>
     <div class="form__two">
@@ -99,6 +107,9 @@
 
 <script src="js/texts.js"></script>
 <script src="js/main.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/shapes.js" defer></script>
+<script src="js/stage.js" defer></script>
 <script src="js/stats.js" defer></script>
 </body>
 </html>
