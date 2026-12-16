@@ -8,7 +8,7 @@
   const cv = document.getElementById('stage'), gl = cv.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'high-performance' }), D = window.SHAPES;
   if (!gl || !D) return fail(D ? 'WebGL 2 is off' : 'the shapes did not load');
   let lost = false; cv.addEventListener('webglcontextlost', () => { lost = true; fail('the graphics were stopped'); });
-  const $$ = s => [...document.querySelectorAll(s)], N = D.n, bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), mix = (a, b, t) => a + (b - a) * t, cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = x => { x = cl(x); return x * x * (3 - 2 * x); };
+  const $$ = s => [...document.querySelectorAll(s)], N = D.n, bytes = s => { const a = atob(s), n = a.length, u = new Uint8Array(n); for (let i = 0; i < n; i++) u[i] = a.charCodeAt(i); return u; }, mix = (a, b, t) => a + (b - a) * t, cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = x => { x = cl(x); return x * x * (3 - 2 * x); };
 
   /* shaders */
   const COMMON = `#version 300 es
@@ -83,29 +83,32 @@ void main(){ bool n=gl_FragCoord.y>uBand.x && gl_FragCoord.y<uBand.y; o=vec4(vK>
   const SV = COMMON + `layout(location=0) in vec2 aV; uniform vec2 uFloor; out vec2 vQ; void main(){ vQ=aV; gl_Position=project(vec3(aV.x*1.9+.1,uFloor.x+aV.y*.34,aV.y*-.6)); gl_Position.z=.9*gl_Position.w; }`;
   const SF = `#version 300 es
 precision highp float; in vec2 vQ; uniform vec2 uFloor; uniform vec2 uBand; out vec4 o; void main(){ float d=dot(vQ,vQ), a=(exp(-d*5.)-exp(-5.))*uFloor.y; if(gl_FragCoord.y<uBand.x || gl_FragCoord.y>uBand.y) a=0.; o=vec4(vec3(.10,.06,.0)*a,a); }`;
-  function prog(v, f) {
-    const p = gl.createProgram(); [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]].forEach(([t, s]) => { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(h)); gl.attachShader(p, h); });
-    gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p));
-    const u = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name; u[n] = gl.getUniformLocation(p, n); } return { p, u };
+  /* the shaders are built in the background, the page stays free meanwhile */
+  const par = gl.getExtension('KHR_parallel_shader_compile');
+  function prog(v, f) { const p = gl.createProgram(), hs = [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]].map(([t, s]) => { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(p, h); return h; }); gl.linkProgram(p); return { p, hs, u: {} }; }
+  function ready(g) {
+    if (!gl.getProgramParameter(g.p, gl.LINK_STATUS)) throw Error(g.hs.map(h => gl.getShaderInfoLog(h)).join(' ') + gl.getProgramInfoLog(g.p));
+    for (let i = 0; i < gl.getProgramParameter(g.p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(g.p, i).name; g.u[n] = gl.getUniformLocation(g.p, n); }
   }
-  let main, dust, shade; try { main = prog(VS, FS); dust = prog(PV, PF); shade = prog(SV, SF); } catch (e) { console.warn(e.message); return fail(e.message); }
+  const main = prog(VS, FS), dust = prog(PV, PF), shade = prog(SV, SF), progs = [main, dust, shade];
 
   /* shapes: 16 bytes a vertex = position 3+1, centre 3, ambient light, colour */
   const pos = new Int16Array(bytes(D.pos).buffer), ao = bytes(D.ao), col = bytes(D.col), names = [...D.names, 'cloud'], bufs = {};
-  names.forEach((nm, s) => {
-    const b = new ArrayBuffer(N * 3 * 16), i16 = new Int16Array(b), u8 = new Uint8Array(b);
+  /* one shape at a time: the first two at once, the others while nothing moves */
+  function shape(nm) {
+    if (bufs[nm]) return bufs[nm];
+    const b = new ArrayBuffer(N * 3 * 16), i16 = new Int16Array(b), u8 = new Uint8Array(b), cloud = nm === 'cloud', s = names.indexOf(nm), v = new Float64Array(9), c = [0, 0, 0];
     for (let t = 0; t < N; t++) {
-      let v, k = 0; const a = [];
-      if (nm === 'cloud') { const r = .9 + Math.random() * 1.0, th = Math.random() * 6.283, y = (Math.random() * 2 - 1) * .95, q = Math.sqrt(1 - y * y), c = [Math.cos(th) * q * r / D.k, y * r / D.k, Math.sin(th) * q * r / D.k]; v = []; for (let j = 0; j < 3; j++) for (let m = 0; m < 3; m++) v.push(cl(c[m] + (Math.random() - .5) * .03, -.99, .99) * 32767); k = Math.random() < .12 ? 1 : 0; }
-      else { v = pos.subarray((s * N + t) * 9, (s * N + t) * 9 + 9); k = col[s * N + t]; }
-      for (let m = 0; m < 3; m++) a[m] = (v[m] + v[m + 3] + v[m + 6]) / 3;
-      for (let j = 0; j < 3; j++) { const o = (t * 3 + j) * 8; for (let m = 0; m < 3; m++) { i16[o + m] = v[j * 3 + m]; i16[o + 4 + m] = a[m]; } u8[o * 2 + 6] = nm === 'cloud' ? 255 : ao[(s * N + t) * 3 + j]; u8[o * 2 + 14] = k; }
+      let k = 0; const at = (s * N + t) * 9;
+      if (cloud) { const r = .9 + Math.random() * 1.0, th = Math.random() * 6.283, y = (Math.random() * 2 - 1) * .95, q = Math.sqrt(1 - y * y); c[0] = Math.cos(th) * q * r / D.k; c[1] = y * r / D.k; c[2] = Math.sin(th) * q * r / D.k; for (let j = 0; j < 9; j++) v[j] = cl(c[j % 3] + (Math.random() - .5) * .03, -.99, .99) * 32767; k = Math.random() < .12 ? 1 : 0; }
+      else { for (let j = 0; j < 9; j++) v[j] = pos[at + j]; k = col[s * N + t]; }
+      for (let j = 0; j < 3; j++) { const o = (t * 3 + j) * 8; for (let m = 0; m < 3; m++) { i16[o + m] = v[j * 3 + m]; i16[o + 4 + m] = (v[m] + v[m + 3] + v[m + 6]) / 3; } u8[o * 2 + 6] = cloud ? 255 : ao[(s * N + t) * 3 + j]; u8[o * 2 + 14] = k; }
     }
-    bufs[nm] = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bufs[nm]); gl.bufferData(gl.ARRAY_BUFFER, b, gl.STATIC_DRAW);
-  });
+    bufs[nm] = gl.createBuffer(); gl.bindVertexArray(null); gl.bindBuffer(gl.ARRAY_BUFFER, bufs[nm]); gl.bufferData(gl.ARRAY_BUFFER, b, gl.STATIC_DRAW); return bufs[nm];
+  }
   const vaos = {};
   function vao(a, b) {
-    const k = a + b; if (vaos[k]) return vaos[k]; const v = vaos[k] = gl.createVertexArray(); gl.bindVertexArray(v);
+    const k = a + b; if (vaos[k]) return vaos[k]; shape(a); shape(b); const v = vaos[k] = gl.createVertexArray(); gl.bindVertexArray(v);
     [a, b].forEach((n, i) => { i *= 4; gl.bindBuffer(gl.ARRAY_BUFFER, bufs[n]); for (let j = 0; j < 4; j++) gl.enableVertexAttribArray(i + j); gl.vertexAttribPointer(i, 3, gl.SHORT, true, 16, 0); gl.vertexAttribPointer(i + 1, 3, gl.SHORT, true, 16, 8); gl.vertexAttribPointer(i + 2, 1, gl.UNSIGNED_BYTE, true, 16, 6); gl.vertexAttribPointer(i + 3, 1, gl.UNSIGNED_BYTE, false, 16, 14); }); return v;
   }
   const arr = (data, loc, n, div) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, n, gl.FLOAT, false, 0, 0); if (div) gl.vertexAttribDivisor(loc, div); };
@@ -128,30 +131,45 @@ precision highp float; in vec2 vQ; uniform vec2 uFloor; uniform vec2 uBand; out 
   const R = (yaw, pitch, roll) => { const r = Math.PI / 180, [a, b, c] = [yaw * r, pitch * r, (roll || 0) * r], [ca, sa, cb, sb, cc, sc] = [Math.cos(a), Math.sin(a), Math.cos(b), Math.sin(b), Math.cos(c), Math.sin(c)];
     /* roll * pitch * yaw, column-major */ const m = [[ca, 0, sa], [sb * sa, cb, -sb * ca], [-cb * sa, sb, cb * ca]], q = [[cc * m[0][0] - sc * m[1][0], cc * m[0][1] - sc * m[1][1], cc * m[0][2] - sc * m[1][2]], [sc * m[0][0] + cc * m[1][0], sc * m[0][1] + cc * m[1][1], sc * m[0][2] + cc * m[1][2]], m[2]]; return [q[0][0], q[1][0], q[2][0], q[0][1], q[1][1], q[2][1], q[0][2], q[1][2], q[2][2]]; };
 
-  const slots = $$('.slot').map(el => ({ el, sec: el.closest('section') })), goldBox = document.querySelector('.steps'), list = document.querySelector('.services'), items = $$('.services li');
-  let W = 0, H = 0, dpr = 1, cap = 1.75, T = 1, dur = 1, amp = 1, from = null, to = null, want = null, sc = scrollY, vel = 0, burst = 0, fly = -1, t0 = performance.now(), last = t0, slow = 0, seen = 0, turn = 0;
+  const slots = $$('.slot').map(el => ({ el, sec: el.closest('section') })), goldBox = document.querySelector('.steps'), list = document.querySelector('.services'), pin = document.querySelector('.services__pin'), items = $$('.services li');
+  /* on a touch screen the canvas is taller than the screen by O on both sides and rides with the page, so a figure never lags behind the finger */
+  const touch = matchMedia('(pointer:coarse)').matches; if (touch) root.classList.add('touch');
+  let W = 0, H = 0, V = 0, O = 0, off = 0, dpr = 1, cap = touch ? 1.5 : 1.75, before = 0, late = 0, sum = 0, T = 1, dur = 1, amp = 1, from = null, to = null, want = null, sc = scrollY, burst = 0, fly = -1, t0 = performance.now(), last = t0, slow = 0, seen = 0, turn = 0;
   const mouse = { x: 0, y: 0, tx: 0, ty: 0, on: 0, ton: 0, px: 9, py: 9 };
-  const size = () => { W = innerWidth; H = cv.clientHeight; dpr = Math.min(devicePixelRatio || 1, cap); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); };
+  const size = () => {
+    /* a phone hides its address bar while scrolling: the same canvas stays */
+    if (touch) { const v = innerHeight; if (innerWidth !== W || Math.abs(v - V) > V * .25) { cv.style.height = ''; V = cv.clientHeight; O = Math.round(V * .14); H = V + 2 * O; cv.style.height = H + 'px'; } }
+    else { V = H = cv.clientHeight; }
+    W = innerWidth; dpr = Math.min(devicePixelRatio || 1, cap); const w = Math.round(W * dpr), h = Math.round(H * dpr); if (cv.width !== w) cv.width = w; if (cv.height !== h) cv.height = h;
+  };
   addEventListener('resize', size); size();
-  addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; mouse.tx = e.clientX / W * 2 - 1; mouse.ty = 1 - e.clientY / H * 2; if (mouse.px === 9) { mouse.px = mouse.tx; mouse.py = mouse.ty; } mouse.ton = 1; }, { passive: true });
+  /* where the canvas lies now: still while the services are pinned, otherwise tied to the page */
+  let mode = '';
+  function ride(s) {
+    if (!touch) return; const l = list.getBoundingClientRect(), p = pin.getBoundingClientRect(), fixed = p.top - l.top > .5 && l.bottom - p.bottom > .5;
+    let y = -O; if (fixed) off = O; else { y = Math.min(s - O, document.body.getBoundingClientRect().bottom + s - H); off = s - y; }
+    const k = (fixed ? 'f' : 'a') + y; if (k === mode) return; mode = k; return () => { cv.style.position = fixed ? 'fixed' : 'absolute'; cv.style.transform = `translate3d(0,${y}px,0)`; };
+  }
+  addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; mouse.tx = e.clientX / W * 2 - 1; mouse.ty = 1 - (e.clientY + off) / H * 2; if (mouse.px === 9) { mouse.px = mouse.tx; mouse.py = mouse.ty; } mouse.ton = 1; }, { passive: true });
   document.addEventListener('pointerleave', () => mouse.ton = 0);
 
   /* which figure belongs to the place we are at */
-  function service() { const r = list.getBoundingClientRect(), span = r.height - H, k = cl(-(r.top) / Math.max(1, span)) * .9999 * items.length; return { i: Math.floor(k), f: k % 1 }; }
+  function service() { const r = list.getBoundingClientRect(), span = r.height - V, k = cl(-(r.top) / Math.max(1, span)) * .9999 * items.length; return { i: Math.floor(k), f: k % 1 }; }
   function aim() {
-    let best = slots[0]; for (const s of slots) if (s.sec.getBoundingClientRect().top < H * .55) best = s;
+    let best = slots[0]; for (const s of slots) if (s.sec.getBoundingClientRect().top < V * .55) best = s;
     let pose = best.el.dataset.pose; if (pose === 'service') { const k = service(); pose = items[k.i].dataset.pose; } return { slot: best, pose };
   }
-  let act = -1;
-  function rows() { const k = service(); if (k.i !== act) { act = k.i; items.forEach((li, i) => li.classList.toggle('on', i === act)); } items[act].style.setProperty('--f', k.f.toFixed(3)); }
+  const bars = items.map(li => { const b = document.createElement('span'); b.className = 'bar'; li.append(b); return b; });
+  let act = -1, lastF = '';
+  function rows() { const k = service(); if (k.i !== act) { if (act >= 0) bars[act].style.transform = ''; act = k.i; lastF = ''; items.forEach((li, i) => li.classList.toggle('on', i === act)); } const f = k.f.toFixed(3); if (f !== lastF) bars[act].style.transform = `scaleX(${lastF = f})`; }
   function go(n, a) { from = to || { slot: n.slot, pose: n.pose, s: 'cloud' }; to = { ...n, s: POSE[n.pose].s }; T = 0; amp = a; const same = from.s === to.s && from.s !== 'cloud'; dur = from.s === 'cloud' ? 2.3 : same ? 1.6 : 1.45; if (same && a === 0) dur = 1.2; }
-  const box = s => { const r = s.el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height, l: r.left, t: r.top }; };
+  const box = s => { const r = s.el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + off + r.height / 2, w: r.width, h: r.height, l: r.left, t: r.top + off }; };
   function place(st, b, time) {
     const p = POSE[st.pose], small = W < 861, k = Math.min(b.w / (st.pose === 'head' ? 1.22 : 1.06), b.h / (st.pose === 'send' ? .62 : 1)) * p.size / 2.45;
     let yaw = p.yaw + Math.sin(time * .5) * p.sway + mouse.x * 9, pitch = p.pitch - mouse.y * 5 + Math.sin(time * .37) * 1.2;
-    if (st.pose === 'full') { const r = st.slot.sec.getBoundingClientRect(); yaw = -118 + cl((H * .6 - r.top) / r.height) * 112 + Math.sin(time * .5) * 3 + mouse.x * 8; }
+    if (st.pose === 'full') { const r = st.slot.sec.getBoundingClientRect(); yaw = -118 + cl((V * .6 - r.top) / r.height) * 112 + Math.sin(time * .5) * 3 + mouse.x * 8; }
     if (st.pose === 'd3') yaw += time * 9 % 360;
-    if (st.pose === 'head') yaw += cl(-st.slot.sec.getBoundingClientRect().top / H) * 34;
+    if (st.pose === 'head') yaw += cl(-st.slot.sec.getBoundingClientRect().top / V) * 34;
     const bob = p.sh ? 0 : Math.sin(time * .9) * (st.pose === 'head' ? .006 : .035);
     return { k, x: b.x - (p.x || 0) * k * (small && st.pose === 'head' ? 1.25 : 1), y: b.y + (p.y || 0) * k - bob * k, R: R(yaw, pitch, p.roll), sh: p.sh, b };
   }
@@ -159,15 +177,18 @@ precision highp float; in vec2 vQ; uniform vec2 uFloor; uniform vec2 uBand; out 
     if (lost) return; requestAnimationFrame(frame); if (document.hidden) { last = now; return; }
     const raw = now - last, dt = Math.min(.05, raw / 1000), time = (now - t0) / 1000; last = now;
     /* a busy computer gets fewer pixels, not fewer frames */
-    if (raw < 200) { slow = mix(slow, raw, .05); if (++seen > 70 && slow > 21 && cap > 1) { cap = Math.max(1, cap - .35); size(); seen = 0; } }
-    const s = scrollY, dv_ = (s - sc) / H; sc = s; vel = mix(vel, dv_, .2); turn += dv_; rows();
+    if (raw < 200) { slow = mix(slow, raw, .05); sum += Math.min(raw, 40); late += raw > 21; if (++seen > 100 && T >= 1 && Math.abs(scrollY - sc) < 1) {
+      const mean = sum / seen; if (before && mean > before * .85) { cap += .35; before = 0; seen = -1e9; size(); } /* fewer pixels did not help (battery saver: 30 frames a second): sharp again */
+      else if (late > seen * .6 && cap > 1) { before = mean; cap = Math.max(1, cap - .35); size(); seen = late = sum = 0; } else { before = 0; seen = late = sum = 0; } } }
+    const s = scrollY, dv_ = (s - sc) / V, put = ride(s); sc = s; turn += dv_;
     const e = 1 - Math.exp(-dt * 7); mouse.x += (mouse.tx - mouse.x) * e; mouse.y += (mouse.ty - mouse.y) * e; const e2 = 1 - Math.exp(-dt * 14); mouse.px += (mouse.tx - mouse.px) * e2; mouse.py += (mouse.ty - mouse.py) * e2; mouse.on += (mouse.ton - mouse.on) * e;
     const n = aim(); if (!to) go(n, 1.15); else { want = n.pose !== to.pose ? n : null; if (want && T >= 1) { go(want, POSE[want.pose].s === to.s ? .28 : .95); want = null; } }
     if (T < 1) T = Math.min(1, T + dt / dur * (want ? 2.6 : 1));
     burst = mix(burst, T < 1 ? Math.sin(Math.PI * T) * amp : 0, .12);
     const A = place(from, box(from.slot), time), B = place(to, box(to.slot), time), m = from.s === 'cloud' ? 1 : sm(T * 1.15), k = mix(A.k, B.k, m), x = mix(A.x, B.x, m), y = mix(A.y, B.y, m);
-    const gb = goldBox.getBoundingClientRect(), P = [x / W * 2 - 1, 1 - y / H * 2, 2 * k / W, 2 * k / H];
-    gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); root.classList.add('live');
+    const gr = goldBox.getBoundingClientRect(), gb = { top: gr.top + off, bottom: gr.bottom + off }, P = [x / W * 2 - 1, 1 - y / H * 2, 2 * k / W, 2 * k / H];
+    /* everything is measured: only now the page is changed */
+    if (put) put(); rows(); gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); root.classList.add('live');
     const set = g => { gl.useProgram(g.p); const u = g.u; gl.uniform2f(u.uRes, W, H); gl.uniform4f(u.uPlace, ...P); gl.uniform2f(u.uMouse, mouse.px, mouse.py); gl.uniform1f(u.uTime, time); gl.uniform1f(u.uPush, mouse.on); gl.uniform2f(u.uBand, (H - gb.bottom) * dpr, (H - gb.top) * dpr); gl.uniform1f(u.uBurst, burst); return u; };
     let u = set(shade); const land = sm((T - .72) / .28), sh = from.s === to.s ? mix(A.sh, B.sh, m) : T < .72 ? A.sh * (1 - sm(T * 4)) : B.sh * land;
     if (sh > .01) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.disable(gl.DEPTH_TEST); gl.uniform2f(u.uFloor, (T < .72 ? from : to).pose === 'web' ? -.66 : -1.02, sh * .8); gl.bindVertexArray(sv); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.disable(gl.BLEND); }
@@ -182,9 +203,15 @@ precision highp float; in vec2 vQ; uniform vec2 uFloor; uniform vec2 uBand; out 
     gl.bindVertexArray(dv); gl.drawArraysInstanced(gl.TRIANGLES, 0, 3, DUST);
   }
   /* a click on the figure breaks it and it builds itself again */
-  addEventListener('click', e => { if (!to || T < 1 || e.target.closest('a,button,input,textarea,label,dialog,li')) return; const b = box(to.slot); if (Math.hypot(e.clientX - b.x, e.clientY - b.y) < Math.min(b.w, b.h) * .5) go({ slot: to.slot, pose: to.pose }, 1.25); });
+  addEventListener('click', e => { if (!to || T < 1 || e.target.closest('a,button,input,textarea,label,dialog,li')) return; const b = box(to.slot); if (Math.hypot(e.clientX - b.x, e.clientY + off - b.y) < Math.min(b.w, b.h) * .5) go({ slot: to.slot, pose: to.pose }, 1.25); });
   window.STAGE = { fly: () => fly = 0, state: () => ({ T, from: from && from.s, to: to && to.s, pose: to && to.pose, cap, ms: +slow.toFixed(1) }), set: f => f({ mouse }) };
   /* a service row brings its figure */
-  items.forEach((li, i) => li.addEventListener('click', () => { const r = list.getBoundingClientRect(), span = r.height - H; scrollTo({ top: scrollY + r.top + span * (i + .4) / items.length, behavior: 'smooth' }); }));
-  requestAnimationFrame(frame);
+  items.forEach((li, i) => li.addEventListener('click', () => { const r = list.getBoundingClientRect(), span = r.height - V; scrollTo({ top: scrollY + r.top + span * (i + .4) / items.length, behavior: 'smooth' }); }));
+  const rest = names.filter(n => n !== 'fox' && n !== 'cloud'), idle = window.requestIdleCallback || (f => setTimeout(f, 120));
+  const more = () => { if (lost || !rest.length) return; if (T >= 1) shape(rest.shift()); idle(more, { timeout: 400 }); };
+  (function start() {
+    if (lost) return; if (par && !progs.every(g => gl.getProgramParameter(g.p, par.COMPLETION_STATUS_KHR))) return setTimeout(start, 30);
+    try { progs.forEach(ready); } catch (e) { console.warn(e.message); return fail(e.message); }
+    shape('cloud'); shape('fox'); t0 = last = performance.now(); requestAnimationFrame(frame); setTimeout(more, 2600);
+  })();
 })();

@@ -90,6 +90,7 @@ mark{background:var(--gold);color:var(--black);padding:0 .1em}
 /* ---------- motion ---------- */
 #stage{display:none}
 .gl #stage{display:block;position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:1;pointer-events:none}
+.gl.touch #stage{will-change:transform}
 .gl :is(.hero__text,.services__text,.steps__text,.contact>div>:not(.slot),.contact form,.footer p){position:relative;z-index:2}
 .gl :is(.hero__fox,.steps__pic img){display:none}
 .gl .header{z-index:50;transition:background-color .35s}
@@ -115,7 +116,7 @@ mark{background:var(--gold);color:var(--black);padding:0 .1em}
 .gl .services h2{font-size:clamp(34px,min(4.4vw,8.4vh),84px)}
 .gl .services ul{margin:clamp(14px,3.4vh,44px) 0 0}
 .gl .services li{grid-template-columns:1fr auto;gap:0 24px;padding:clamp(7px,1.5vh,18px) 0;cursor:pointer;position:relative;border-color:var(--rule);border-top-width:2px;align-items:center}.gl .services li:last-child{border-bottom:0}
-.gl .services li::before{content:'';position:absolute;left:0;top:-2px;height:2px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:0 0;transition:transform .5s}.gl .services li.on::before{transform:scaleX(var(--f,0));transition:none}
+.gl .services .bar{position:absolute;left:0;top:-2px;height:2px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:0 0;transition:transform .5s}.gl .services li.on .bar{transition:none;will-change:transform}
 .gl .services h3{margin-right:.3em;font-size:clamp(25px,min(2.5vw,4.6vh),46px);color:#978c7a;transition:color .35s,transform .6s cubic-bezier(.16,1,.3,1)}.gl .services h3 button{cursor:pointer}
 .gl .services li b{grid-column:2;min-width:0;font-size:clamp(19px,1.4vw,25px);color:#978c7a;transition:color .35s}
 .gl .services li.on h3{color:var(--ink)}.gl .services li.on b{color:var(--gold)}.gl .services li.on h3{transform:translateX(9px)}@media(hover:hover){.gl .services li:hover :is(h3,b){color:var(--ink)}}
