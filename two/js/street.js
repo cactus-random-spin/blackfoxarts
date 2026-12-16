@@ -52,8 +52,8 @@
   const $ = s => document.querySelector(s), still = matchMedia('(prefers-reduced-motion:reduce)').matches, street = $('#street'), stage = $('.stage'), foxBox = $('.fox'), pose = makeFox($('.fox svg')), shopEls = [...document.querySelectorAll('.shop')], texts = [...document.querySelectorAll('.stop')], back = $('.back'), front = $('.front'), pins = [...document.querySelectorAll('.pins button')];
   const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), mix = (a, b, t) => a + (b - a) * t, ez = t => t * t * (3 - 2 * t), LAST = names.length;
   let W0, H0, top0, len, phone, gap, pos = -1, ph = 0, run = 0, cur = -1, said = -2, moving = false, drawn = -99, jump = 0, last = 0;
-  function size() { W0 = stage.clientWidth; H0 = stage.clientHeight; top0 = street.offsetTop; len = street.offsetHeight - H0; phone = W0 <= 860 || W0 < H0; gap = phone ? W0 * 1.2 : Math.max(W0 * .95, 700); pos = -1; }
-  const where = () => { const x = cl((scrollY - top0) / len) * (LAST + .3), i = Math.floor(x), f = x - i; return Math.min(LAST, i + ez(cl((f - .22) / .6))); };
+  function size() { W0 = stage.clientWidth; H0 = stage.clientHeight; top0 = street.offsetTop; len = street.offsetHeight - H0; phone = W0 < H0 || W0 <= 860 && H0 > 500; gap = phone ? W0 * 1.2 : Math.max(W0 * .95, 700); pos = -1; }
+  const where = () => { const x = cl((scrollY - top0) / len) * (LAST + .3), i = Math.floor(x), f = x - i; return Math.min(LAST, i + ez(cl((f - .34) / .44))); };
   function frame(t) {
     const dt = Math.min(50, t - last || 16); last = t; const seen = scrollY < top0 + len + H0;
     if (seen) {
@@ -62,7 +62,7 @@
       if (pos !== was || cur < 0) {
         const at = phone ? .5 : .7; shopEls.forEach((e, i) => { const d = i + 1 - pos, x = W0 * at + d * gap, on = Math.abs(x - W0 / 2) < W0 / 2 + 420; e.style.display = on ? '' : 'none'; if (!on) return; e.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`; const q = cl((.66 - d) / .5); const c = paints[i]; if (c[2] !== q) { c[2] = q; const s = (100 - q * 100).toFixed(2); c[0].style.transform = `translate3d(-${s}%,0,0)`; c[1].style.transform = `translate3d(${s}%,0,0)`; } e.classList.toggle('on', q > .85 && d > -.42); });
         back.style.transform = `translate3d(${(-pos * gap * .22).toFixed(1)}px,0,0)`; front.style.transform = `translate3d(${(-(pos * gap) % 480).toFixed(1)}px,0,0)`;
-        const n = Math.round(pos), say = Math.abs(pos - n) < .2 ? n : -1; if (say !== said) { said = say; texts.forEach((e, i) => { e.classList.toggle('in', i === say); e.inert = i !== say; }); } if (n !== cur) { cur = n; stage.dataset.stop = n; skies.forEach((e, i) => e.classList.toggle('in', i === n)); pins.forEach((b, i) => b.setAttribute('aria-current', String(i + 1 === n))); }
+        const n = Math.round(pos), say = Math.abs(pos - n) < (phone ? .46 : .2) ? n : -1; if (say !== said) { said = say; texts.forEach((e, i) => { e.classList.toggle('in', i === say); e.inert = i !== say; }); } if (n !== cur) { cur = n; stage.dataset.stop = n; skies.forEach((e, i) => e.classList.toggle('in', i === n)); pins.forEach((b, i) => b.setAttribute('aria-current', String(i + 1 === n))); }
       }
       const m = run > .04; if (m !== moving) { moving = m; stage.classList.toggle('moving', m); }
       const h = cl(1 - pos * 1.4), z = mix(1, phone ? 1.25 : 1.75, ez(h)), x = phone ? W0 * mix(.36, .52, h) : W0 * mix(.25, .69, ez(h)); jump = Math.max(0, jump - dt / 620); const j = Math.sin(jump * Math.PI) * -120;
