@@ -165,3 +165,60 @@ h1{font-size:clamp(46px,min(5.6vw,11vh),112px)}h2{font-size:clamp(50px,6.6vw,108
   h1{font-size:clamp(28px,4.7vw,44px)}.stop h2{font-size:38px}.stop p{font-size:18px;margin-top:8px}.stop .actions{margin-top:12px}.btn{min-height:48px}
   .sun,.stage[data-stop] .sun{width:calc(var(--u)*300);left:71%;top:22%;bottom:auto}.fox{bottom:calc(var(--gy)*.66);width:calc(var(--u)*470);margin-left:calc(var(--u)*-250)}.pins{display:none}
 }
+
+/* ---------- painted street (owner, 2026-12-18): hand-painted anime look, all pictures from Gemini in assets/ghibli ---------- */
+:root{--ink:#2b2330;--cream:#f7eedb;--paper:#f3e6c8;--gold:#e3ad45;--terra:#c45f3e;--sage:#87a27a;--skyb:#9cc3d6;--rose:#e8a49b;--dusk:#2f3547;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .18 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+body{background:var(--paper);color:var(--ink)}
+.intro i:nth-child(1){background:var(--rose)}.intro i:nth-child(2){background:var(--terra)}.intro i:nth-child(3){background:var(--dusk)}.intro i:nth-child(4){background:var(--sage)}.intro i:nth-child(5){background:var(--skyb)}
+.c1,.c4,.c5{fill:var(--gold)}.mark .eye{fill:var(--gold)}.header.open,.nav{background:var(--paper)}
+.stage{background:#cfe0e6}
+.sky,.sun{display:none}
+.back{top:0;bottom:calc(var(--gy) - 1px);width:16000px;background:url(../assets/ghibli/pano.webp) 0 100%/auto 100% repeat-x}
+.ground{background:linear-gradient(#cdb48a,#b69a70 38%,#a88d65 40%,#bda37b 44%,#9f8460);box-shadow:inset 0 3px 0 rgba(90,70,45,.35)}
+.ground::after{content:'';position:absolute;inset:0;background:var(--grain);opacity:.9;mix-blend-mode:multiply}
+.front{display:none}
+.shop img{position:absolute;left:7.7%;width:84.6%;bottom:0;height:auto;display:block;user-select:none}
+.shade,.color>div{position:absolute;inset:0}
+.shade{opacity:1}.shade img{filter:grayscale(1) sepia(.18) brightness(1.06) contrast(.78);opacity:.85}
+.pop{position:absolute;bottom:51%;left:50%;width:40%;margin-left:-20%;transform-origin:50% 100%}
+.pop img{position:static;width:100%;filter:drop-shadow(0 10px 14px rgba(60,40,20,.25))}
+.on .pop img{animation:float 3.4s ease-in-out infinite alternate}@keyframes float{to{transform:translateY(-12px) rotate(1deg)}}
+.shop--barber .pop{width:22%;margin-left:-11%}.shop--potter .pop{width:26%;margin-left:-13%}.shop--florist .pop{width:36%;margin-left:-18%}.shop--cafe .pop{width:40%;margin-left:-20%}.shop--bakery .pop{width:42%;margin-left:-21%}
+.foxi{position:relative;aspect-ratio:980/542}.foxi img{position:absolute;inset:0;width:100%;height:100%;opacity:0;filter:sepia(.1) saturate(1.05)}.foxi img.on{opacity:1}
+.fox::before{content:'';position:absolute;left:14%;right:10%;bottom:-2%;height:8%;background:radial-gradient(closest-side,rgba(70,50,30,.4),transparent);z-index:-1}
+.heroart{position:absolute;inset:0;background:url(../assets/ghibli/street1.webp) 62% 100%/cover;opacity:0;transition:opacity .7s;pointer-events:none}
+.heroart::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,240,218,.62),rgba(250,240,218,.2) 40%,transparent 55%)}
+.stage[data-stop="0"] .heroart{opacity:1}
+.texts::before{content:'';position:absolute;left:-6vw;top:4%;width:56vw;height:62%;background:radial-gradient(closest-side,rgba(250,242,224,.72),rgba(250,242,224,0));pointer-events:none}
+.stop h1,.stop h2{text-shadow:0 2px 22px rgba(255,248,232,.8)}.stop p{text-shadow:0 1px 12px rgba(255,248,232,.9)}
+.btn,.nav .nav__cta{background:var(--ink);color:var(--cream);box-shadow:0 5px 0 rgba(150,110,60,.55)}
+.pins{bottom:10px}.pins button{background:rgba(247,238,219,.82);color:var(--ink)}.pins button[aria-current=true]{background:var(--ink);color:var(--cream)}
+.prices{background:#e9d3a6 var(--grain)}.receipt::before{background:#b8925a}.receipt__in{background:var(--cream)}
+.steps{background:var(--dusk) var(--grain)}.steps li:nth-child(1){background:var(--skyb) var(--grain)}.steps li:nth-child(2){background:var(--rose) var(--grain)}.steps li:nth-child(3){background:var(--gold) var(--grain)}.steps li:nth-child(4){background:var(--sage) var(--grain)}
+.contact{background:linear-gradient(rgba(64,96,122,.35),rgba(64,96,122,.55)),url(../assets/ghibli/pano.webp) 50% 30%/cover}.contact h2{text-shadow:0 2px 20px rgba(30,40,60,.5)}
+.form.card{background:var(--cream) var(--grain);box-shadow:14px 16px 0 rgba(43,35,48,.25)}.form input:not([type=checkbox]):focus{border-color:var(--terra)}
+.footer{background:var(--paper) var(--grain)}.footer__name{color:var(--terra)}.footer .footer__row{background:var(--gold)}
+.footer__fox{width:17vw;margin-top:-14.5vw;right:12%}.footer__fox img{display:block;width:100%;filter:sepia(.1)}
+@media(max-width:860px){.footer__fox{width:34vw;margin-top:-28vw}}
+.shop{width:calc(var(--u)*780);height:calc(var(--u)*1080);margin-left:calc(var(--u)*-390)}
+.footer__fox{top:auto;bottom:calc(16vw*.6 + 50px);margin:0}
+@media(max-width:860px){.footer__fox{bottom:calc(16vw*.6 + 70px)}}
+.shop{width:calc(var(--u)*640);height:calc(var(--u)*880);margin-left:calc(var(--u)*-320)}
+.pop,.shop--barber .pop,.shop--potter .pop,.shop--florist .pop,.shop--cafe .pop,.shop--bakery .pop{bottom:calc(var(--u)*470);width:calc(var(--u)*var(--w));margin-left:calc(var(--u)*var(--w)/-2)}
+.shop--bakery{--w:240}.shop--barber{--w:120}.shop--potter{--w:150}.shop--florist{--w:200}.shop--cafe{--w:240}
+.footer__fox{bottom:calc(11.4vw + 46px)}
+@media(max-width:860px){.footer__fox{width:28vw;right:4%;bottom:calc(11.4vw + 92px)}}
+/* the sitting fox stands in the flow of the footer, right on top of the wordmark letters */
+.footer{padding-top:clamp(40px,5vw,90px)}.footer__fox,.footer__fox[class]{position:relative;inset:auto;margin:0 12% -2.2vw auto;z-index:1}
+@media(max-width:860px){.footer{padding-top:40px}.footer__fox,.footer__fox[class]{width:30vw;margin:0 6% -2.2vw auto}}
+/* the street surface: painted cobbles that slide with the shops */
+.ground{background:#a88d65;box-shadow:none}.ground::after{display:none}
+.front,.front[class]{display:block;top:0;bottom:0;height:auto;width:calc(100% + 5.2 * var(--gh,200px));background:url(../assets/ghibli/ground.webp) 0 0/auto 100% repeat-x}
+.shops{bottom:calc(var(--gy) * .8)}.shop img{bottom:0}
+/* painted step pictures, each with a small life of its own */
+.steps .si{display:block;width:auto;height:clamp(150px,15vw,250px);max-width:88%;object-fit:contain;margin:0 auto;filter:drop-shadow(0 12px 14px rgba(40,30,30,.28))}
+.si1{animation:mail 2.6s infinite ease-in-out}.si2{animation:paper 4s infinite ease-in-out}.si3{animation:easel 5s infinite ease-in-out;transform-origin:50% 100%}.si4{transform-origin:50% 0;animation:sign 2.6s infinite ease-in-out alternate}
+@keyframes paper{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) translateY(-6px)}}@keyframes easel{0%,100%{transform:none}50%{transform:scale(1.03)}}
+@media(max-width:860px){.steps .si{height:min(36vw,190px)}}
+.intro i:nth-child(3){background:#ead5a8}
