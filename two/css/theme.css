@@ -222,3 +222,8 @@ body{background:var(--paper);color:var(--ink)}
 @keyframes paper{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) translateY(-6px)}}@keyframes easel{0%,100%{transform:none}50%{transform:scale(1.03)}}
 @media(max-width:860px){.steps .si{height:min(36vw,190px)}}
 .intro i:nth-child(3){background:#ead5a8}
+/* upright screens get their own tall painting of the street (sky on top for the words, cobbles below for the fox) */
+@media(max-width:860px),(max-aspect-ratio:1/1){
+  .heroart{background-image:url(../assets/ghibli/street_tall.webp);background-position:50% 100%}
+  .heroart::after{background:linear-gradient(rgba(250,240,218,.5),rgba(250,240,218,.15) 38%,transparent 52%)}
+}
