@@ -168,7 +168,7 @@ h1{font-size:clamp(46px,min(5.6vw,11vh),112px)}h2{font-size:clamp(50px,6.6vw,108
 
 /* ---------- the painted fox (owner, 2026-12-18): flat paper street as before, only the fox is hand-painted in the anime film style ---------- */
 .fox{width:calc(var(--u)*560);margin-left:calc(var(--u)*-300);transform-origin:50% 97%}
-.foxi{position:relative;aspect-ratio:980/542}.foxi img{position:absolute;inset:0;width:100%;height:100%;opacity:0;user-select:none}.foxi img.on{opacity:1}
+.foxi{position:relative;aspect-ratio:604/346}.foxi img{position:absolute;inset:0;width:100%;height:100%;opacity:0;user-select:none}.foxi img.on{opacity:1}
 .foxi img:first-child{transform-origin:60% 100%;animation:breathe 3.2s ease-in-out infinite}@keyframes breathe{50%{transform:scaleY(1.012)}}
 .fox::after{content:'';position:absolute;left:16%;right:12%;bottom:1%;height:7%;background:radial-gradient(closest-side,rgba(22,22,27,.3),transparent);z-index:-1}
 .footer__fox img{display:block;width:100%}
