@@ -193,3 +193,5 @@ h1{font-size:clamp(46px,min(5.6vw,11vh),112px)}h2{font-size:clamp(50px,6.6vw,108
 @media(max-width:860px),(max-aspect-ratio:1/1){.fox{width:calc(var(--u)*540);margin-left:calc(var(--u)*-280)}}
 @media(max-width:860px),(max-aspect-ratio:1/1){.shop img{height:calc(var(--u)*480)}.fox{width:calc(var(--u)*440);margin-left:calc(var(--u)*-228)}}
 @media(max-width:860px),(max-aspect-ratio:1/1){.popw{transform:translateY(calc(var(--u)*-8)) scale(.78)}}
+.footer__fox,.footer__fox[class]{width:21vw;margin:0 9% -.9vw auto}
+@media(max-width:860px){.footer__fox,.footer__fox[class]{width:38vw;margin:0 5% -.9vw auto}}
