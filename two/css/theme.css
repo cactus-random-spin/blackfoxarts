@@ -176,3 +176,20 @@ h1{font-size:clamp(46px,min(5.6vw,11vh),112px)}h2{font-size:clamp(50px,6.6vw,108
 /* the sitting fox stands in the flow of the footer, right on top of the wordmark letters */
 .footer{padding-top:clamp(40px,5vw,90px)}.footer__fox,.footer__fox[class]{position:relative;inset:auto;width:17vw;margin:0 12% -2.2vw auto;z-index:1}
 @media(max-width:860px){.footer{padding-top:40px}.footer__fox,.footer__fox[class]{width:30vw;margin:0 6% -2.2vw auto}}
+
+/* ---------- anime look: painted sky and shops, soft muted palette ---------- */
+:root{--ink:#2b2420;--cream:#fbf5e8;--yellow:#e9c47c;--blue:#5677a3;--pink:#ebc0bf;--green:#5f8f6e;--red:#d27a62;--sky:#c6dbe6;--mint:#c7e2cb}
+.stage{background:#f3ecdc}.sky,.sun{display:none}
+.back{top:0;bottom:var(--gy);width:calc(100% + 200vh);background:url(../assets/anime/sky.webp) 0 100%/auto 100% repeat-x}
+.ground{background:linear-gradient(#d9cbb0 0 5px,#e9dfca 5px 40%,#e4d8bf)}
+.front{height:6px;border-radius:3px;background:repeating-linear-gradient(90deg,rgba(150,125,95,.28) 0 120px,transparent 120px 240px)}
+.shop img{position:absolute;left:0;right:0;margin:0 auto;bottom:0;height:calc(var(--u)*560);width:auto;max-width:none;user-select:none}
+.shop .shade{filter:grayscale(1) contrast(.55) brightness(1.12);opacity:.55}
+.popw{position:absolute;inset:0;transform:translateY(calc(var(--u)*-90)) scale(.78);transform-origin:50% 44%}
+.popw svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fox::after{background:radial-gradient(closest-side,rgba(70,55,40,.28),transparent)}
+.fox{width:calc(var(--u)*640);margin-left:calc(var(--u)*-330)}.foxi{aspect-ratio:900/678;margin-bottom:-3.1%}
+.foxi img:first-child{animation:none}
+@media(max-width:860px),(max-aspect-ratio:1/1){.fox{width:calc(var(--u)*540);margin-left:calc(var(--u)*-280)}}
+@media(max-width:860px),(max-aspect-ratio:1/1){.shop img{height:calc(var(--u)*480)}.fox{width:calc(var(--u)*440);margin-left:calc(var(--u)*-228)}}
+@media(max-width:860px),(max-aspect-ratio:1/1){.popw{transform:translateY(calc(var(--u)*-8)) scale(.78)}}

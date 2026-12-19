@@ -1,7 +1,7 @@
-/* The street: five shops drawn with plain shapes. Each one is grey until the fox arrives, then gets its colours and the thing we make for it. */
+/* The street: five painted anime shop fronts. Each one is soft grey until the fox arrives, then its colour wipes in with the thing we make for it. */
 (function () {
   'use strict';
-  const K = '#16161b', W = '#fff6e3', Y = '#ffc72c', B = '#2447e8', P = '#ffb3d4', G = '#0f7b4f', R = '#ff5436', S = '#9ad6ff', M = '#a4ecbf', BR = '#c9742b';
+  const K = '#3a302b', W = '#fbf6ea', Y = '#e6c27a', B = '#5b7fa6', P = '#e8bcbc', G = '#6f9a7a', R = '#d47e66', S = '#c3d8e2', M = '#c4dfc8', BR = '#b98552';
   const r = (x, y, w, h, f, c = '', q = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" class="${c}"${q ? ` rx="${q}"` : ''}/>`, c = (x, y, q, f, k = '') => `<circle cx="${x}" cy="${y}" r="${q}" fill="${f}" class="${k}"/>`, p = (d, f, k = '') => `<path d="${d}" fill="${f}" class="${k}"/>`, l = (d, s, w, k = '') => `<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" class="${k}"/>`;
   const awning = (x, y, n, w, h, a, b) => Array.from({ length: n }, (_, i) => p(`M${x + i * w} ${y}h${w}v${h}a${w / 2} ${w / 2} 0 0 1 ${-w} 0Z`, i % 2 ? b : a, i % 2 ? 'd' : '')).join('');
   const flower = (x, y, q, a, b, n = 6) => Array.from({ length: n }, (_, i) => c(+(x + Math.cos(i * 6.283 / n) * q).toFixed(1), +(y + Math.sin(i * 6.283 / n) * q).toFixed(1), q * .62, a)).join('') + c(x, y, q * .55, b, 'd');
@@ -32,13 +32,14 @@
     cafe: `<ellipse cx="205" cy="-350" rx="170" ry="26" fill="${K}"/><ellipse cx="205" cy="-358" rx="170" ry="26" fill="${W}"/>` + l('M318-520c66-12 76 92-8 92', W, 24) + p('M72-560h266c0 120-30 196-133 196S72-440 72-560Z', W) + `<ellipse cx="205" cy="-560" rx="133" ry="24" fill="${BR}"/><g transform="translate(149 -522) scale(2.35)" fill="${R}">${mark}</g><g transform="translate(149 -522) scale(2.35)" fill="${W}"><path d="m12 24 9 4.5-6 1.2zM36 24l-9 4.5 6 1.2z"/></g>` + [0, 1, 2].map(i => `<path class="steam" style="--i:${i}" d="M${150 + i * 55}-600c-16-18 16-30 0-50s12-26 2-42" fill="none" stroke="${K}" stroke-width="9"/>`).join('')
   };
   const names = Object.keys(shops), box = document.querySelector('.shops');
-  names.forEach((n, i) => { const d = document.createElement('div'); d.className = 'shop shop--' + n; d.innerHTML = `<svg class="shade" viewBox="-40 -720 520 720">${shops[n]}</svg><div class="color"><svg viewBox="-40 -720 520 720">${shops[n]}${n === 'barber' ? `<g class="pole">${r(-30, -214, 22, 130, W, '', 11)}<clipPath id="pole"><rect x="-30" y="-214" width="22" height="130" rx="11"/></clipPath><g clip-path="url(#pole)"><g class="stripes">${Array.from({ length: 9 }, (_, k) => p(`M-34 ${-240 + k * 24}l30-12v10l-30 12Z`, k % 2 ? R : B)).join('')}</g></g></g>` : ''}</svg></div><svg class="pop" viewBox="-40 -720 520 720">${pops[n]}</svg>`; box.append(d); });
+  /* painted anime shop fronts: a soft grey copy until the fox arrives, then the colour wipes in */
+  names.forEach((n, i) => { const d = document.createElement('div'); d.className = 'shop shop--' + n; const src = `assets/anime/shop${i + 1}.webp`; d.innerHTML = `<img class="shade" src="${src}" alt="" draggable="false"><div class="color"><img src="${src}" alt="" draggable="false"></div><div class="popw"><svg class="pop" viewBox="-40 -720 520 720">${pops[n]}</svg></div>`; box.append(d); });
   const paints = [...document.querySelectorAll('.color')].map(c => [c, c.firstChild, -1]), skies = [...document.querySelectorAll('.sky i')];
 
   /* a vase on the wheel, turned in real 3D with flat colours */
   const vase = box.querySelector('.vase'), prof = [[34, 0], [58, 26], [78, 62], [80, 96], [62, 132], [34, 158], [26, 180], [40, 204]], N = 14, quads = [];
   const NS = 'http://www.w3.org/2000/svg'; for (let i = 0; i < (prof.length - 1) * N; i++) { const e = document.createElementNS(NS, 'path'); vase.append(e); quads.push(e); }
-  const tone = [['#1730ab', '#2447e8', '#4f72ff', '#7f9bff'], ['#d9ceb6', '#efe4cd', '#fff6e3', '#ffffff'], ['#d89a00', '#f0b313', '#ffc72c', '#ffdc73']];
+  const tone = [['#3f5f8a', '#5b7fa6', '#7f9cc0', '#a9bfd8'], ['#d9ceb6', '#efe4cd', '#fbf6ea', '#ffffff'], ['#b98f4a', '#d2a960', '#e6c27a', '#f2dcaf']];
   function turn(t) {
     let q = 0; for (let j = 0; j < prof.length - 1; j++) for (let i = 0; i < N; i++, q++) {
       const e = quads[q], a = i / N * 6.2832 + t * .0007, b = a + 6.2832 / N, m = (a + b) / 2, z = Math.sin(m); if (z < -.12) { e.setAttribute('d', ''); continue; }
@@ -51,8 +52,8 @@
   /* ---------- scroll ---------- */
   const $ = s => document.querySelector(s), still = matchMedia('(prefers-reduced-motion:reduce)').matches, street = $('#street'), stage = $('.stage'), foxBox = $('.fox'), pose = makeFox($('.fox .foxi')), shopEls = [...document.querySelectorAll('.shop')], texts = [...document.querySelectorAll('.stop')], back = $('.back'), front = $('.front'), pins = [...document.querySelectorAll('.pins button')];
   const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), mix = (a, b, t) => a + (b - a) * t, ez = t => t * t * (3 - 2 * t), LAST = names.length;
-  let W0, H0, top0, len, phone, gap, pos = -1, ph = 0, run = 0, cur = -1, said = -2, moving = false, drawn = -99, jump = 0, last = 0;
-  function size() { W0 = stage.clientWidth; H0 = stage.clientHeight; top0 = street.offsetTop; len = street.offsetHeight - H0; phone = W0 < H0 || W0 <= 860 && H0 > 500; gap = phone ? W0 * 1.2 : Math.max(W0 * .95, 700); pos = -1; }
+  let backW = 1, W0, H0, top0, len, phone, gap, pos = -1, ph = 0, run = 0, cur = -1, said = -2, moving = false, drawn = -99, jump = 0, last = 0;
+  function size() { W0 = stage.clientWidth; H0 = stage.clientHeight; top0 = street.offsetTop; len = street.offsetHeight - H0; phone = W0 < H0 || W0 <= 860 && H0 > 500; gap = phone ? W0 * 1.2 : Math.max(W0 * .95, 700); backW = back.offsetHeight * 1084 / 756; pos = -1; }
   const where = () => { const x = cl((scrollY - top0) / len) * (LAST + .3), i = Math.floor(x), f = x - i; return Math.min(LAST, i + ez(cl((f - .34) / .44))); };
   function frame(t) {
     const dt = Math.min(50, t - last || 16); last = t; const seen = scrollY < top0 + len + H0;
@@ -60,13 +61,13 @@
       const to = where(); if (pos < 0 || still) pos = to; const was = pos; pos += (to - pos) * (1 - Math.pow(.0015, dt / 1000)); if (Math.abs(to - pos) < .0004) pos = to;
       const px = (pos - was) * gap, speed = Math.abs(px) / dt; run += (cl(speed * 2.6) - run) * .16; ph += px / (phone ? 190 : 330) * .62 + (speed > .02 ? Math.sign(px) * dt * .0007 : 0);
       if (pos !== was || cur < 0) {
-        const at = phone ? .5 : .7; shopEls.forEach((e, i) => { const d = i + 1 - pos, x = W0 * at + d * gap, on = Math.abs(x - W0 / 2) < W0 / 2 + 420; e.style.display = on ? '' : 'none'; if (!on) return; e.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`; const q = cl((.66 - d) / .5); const c = paints[i]; if (c[2] !== q) { c[2] = q; const s = (100 - q * 100).toFixed(2); c[0].style.transform = `translate3d(-${s}%,0,0)`; c[1].style.transform = `translate3d(${s}%,0,0)`; } e.classList.toggle('on', q > .85 && d > -.42); });
-        back.style.transform = `translate3d(${(-pos * gap * .22).toFixed(1)}px,0,0)`; front.style.transform = `translate3d(${(-(pos * gap) % 480).toFixed(1)}px,0,0)`;
+        const at = phone ? .62 : .7; shopEls.forEach((e, i) => { const d = i + 1 - pos, x = W0 * at + d * gap, on = Math.abs(x - W0 / 2) < W0 / 2 + 420; e.style.display = on ? '' : 'none'; if (!on) return; e.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`; const q = cl((.66 - d) / .5); const c = paints[i]; if (c[2] !== q) { c[2] = q; const s = (100 - q * 100).toFixed(2); c[0].style.transform = `translate3d(-${s}%,0,0)`; c[1].style.transform = `translate3d(${s}%,0,0)`; } e.classList.toggle('on', q > .85 && d > -.42); });
+        back.style.transform = `translate3d(${(-((pos * gap * .12) % backW)).toFixed(1)}px,0,0)`; front.style.transform = `translate3d(${(-(pos * gap) % 480).toFixed(1)}px,0,0)`;
         const n = Math.round(pos), say = Math.abs(pos - n) < (phone ? .46 : .2) ? n : -1; if (say !== said) { said = say; texts.forEach((e, i) => { e.classList.toggle('in', i === say); e.inert = i !== say; }); } if (n !== cur) { cur = n; stage.dataset.stop = n; skies.forEach((e, i) => e.classList.toggle('in', i === n)); pins.forEach((b, i) => b.setAttribute('aria-current', String(i + 1 === n))); }
       }
       const m = run > .04; if (m !== moving) { moving = m; stage.classList.toggle('moving', m); }
-      const h = cl(1 - pos * 1.4), z = mix(1, phone ? 1.25 : 1.75, ez(h)), x = phone ? W0 * mix(.36, .52, h) : W0 * mix(.25, .69, ez(h)); jump = Math.max(0, jump - dt / 620); const j = Math.sin(jump * Math.PI) * -120;
-      foxBox.style.transform = `translate3d(${x.toFixed(1)}px,${j.toFixed(1)}px,0) scale(${z.toFixed(3)})`; if (still || t - drawn > 31) { drawn = t; /* drawn 30 times a second, moved every frame */ pose(ph + jump * .5, Math.max(run, jump > 0 ? .8 : 0), t); if (shopEls[2].classList.contains('on') && shopEls[2].style.display !== 'none') turn(t); }
+      const h = cl(1 - pos * 1.4), z = mix(1, phone ? 1.15 : 1.4, ez(h)), x = phone ? W0 * mix(.27, .5, h) : W0 * mix(.25, .66, ez(h)); jump = Math.max(0, jump - dt / 620); const j = Math.sin(jump * Math.PI) * -120;
+      foxBox.style.transform = `translate3d(${x.toFixed(1)}px,${j.toFixed(1)}px,0) scale(${z.toFixed(3)})`; { /* drawn and moved every frame */ pose(ph + jump * .5, Math.max(run, jump > 0 ? .8 : 0), t); if (shopEls[2].classList.contains('on') && shopEls[2].style.display !== 'none') turn(t); }
     }
     if (!still) requestAnimationFrame(frame);
   }
