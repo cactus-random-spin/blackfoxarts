@@ -52,14 +52,24 @@
   /* ---------- scroll ---------- */
   const $ = s => document.querySelector(s), still = matchMedia('(prefers-reduced-motion:reduce)').matches, street = $('#street'), stage = $('.stage'), foxBox = $('.fox'), pose = makeFox($('.fox .foxi')), shopEls = [...document.querySelectorAll('.shop')], texts = [...document.querySelectorAll('.stop')], back = $('.back'), front = $('.front'), pins = [...document.querySelectorAll('.pins button')];
   const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), mix = (a, b, t) => a + (b - a) * t, ez = t => t * t * (3 - 2 * t), LAST = names.length;
-  let backW = 1, W0, H0, top0, len, phone, gap, pos = -1, ph = 0, run = 0, cur = -1, said = -2, moving = false, drawn = -99, jump = 0, last = 0;
+  let backW = 1, W0, H0, top0, len, phone, gap, pos = -1, vel = 0, brake = 0, land = -1, ph = 0, run = 0, gait = 0, facing = 1, cur = -1, said = -2, moving = false, drawn = -99, jump = 0, last = 0;
   function size() { W0 = stage.clientWidth; H0 = stage.clientHeight; top0 = street.offsetTop; len = street.offsetHeight - H0; phone = W0 < H0 || W0 <= 860 && H0 > 500; gap = phone ? W0 * 1.2 : Math.max(W0 * .95, 700); backW = back.offsetHeight * 1084 / 756; pos = -1; }
   const where = () => { const x = cl((scrollY - top0) / len) * (LAST + .3), i = Math.floor(x), f = x - i; return Math.min(LAST, i + ez(cl((f - .34) / .44))); };
   function frame(t) {
     const dt = Math.min(50, t - last || 16); last = t; const seen = scrollY < top0 + len + H0;
     if (seen) {
-      const to = where(); if (pos < 0 || still) pos = to; const was = pos; pos += (to - pos) * (1 - Math.pow(.0015, dt / 1000)); if (Math.abs(to - pos) < .0004) pos = to;
-      const px = (pos - was) * gap, speed = Math.abs(px) / dt; run += (cl(speed * 2.6) - run) * .16; ph += px / (phone ? 190 : 330) * .62 + (speed > .02 ? Math.sign(px) * dt * .0007 : 0);
+      /* soft anime motion: the fox eases into a capped speed and brakes evenly onto each stop,
+         the legs keep one steady gallop rhythm (not the scroll speed), and a stopping fox finishes its stride first */
+      const to = where(); if (pos < 0 || still) { pos = to; vel = 0; } const was = pos, s = dt / 1000, VMAX = phone ? .85 : .7;
+      { const A = VMAX * 2, d = to - pos, vs = Math.sign(d) * Math.min(VMAX, Math.sqrt(2 * A * Math.abs(d)) * .92);   /* ease in, cruise, even brake that ends on the stop */
+        brake = Math.abs(vs) < Math.abs(vel) - 1e-4 ? Math.abs(vel) / A : 0;
+        vel += cl(vs - vel, -A * s, A * s); pos += vel * s; if (Math.sign(to - pos) !== Math.sign(d) || Math.abs(to - pos) < .0004 && Math.abs(vel) < .06) { pos = to; vel = 0; } }
+      const sp = Math.abs(vel) / VMAX; run += (cl(sp / .35) - run) * (1 - Math.pow(.02, s));
+      if (Math.abs(vel) > .04) facing = vel > 0 ? 1 : -1; foxBox.classList.toggle('flip', facing < 0);
+      const fr = ((ph % 1) + 1) % 1; if (sp > .12) gait = 1; else if (gait && (fr < .06 || fr > .97)) { gait = 0; ph = Math.round(ph); }
+      if (gait) { let r = 1.9 * cl(sp / .6, .6, 1);   /* legs slow down with the fox */
+        if (brake > .02) { if (land < 0) land = Math.ceil(ph + .6 * brake); r = cl((land - ph) / brake, .3, 3.2); } else land = -1;   /* time the last stride to end as the fox stops */
+        ph += s * r; }
       if (pos !== was || cur < 0) {
         const at = phone ? .62 : .7; shopEls.forEach((e, i) => { const d = i + 1 - pos, x = W0 * at + d * gap, on = Math.abs(x - W0 / 2) < W0 / 2 + 420; e.style.display = on ? '' : 'none'; if (!on) return; e.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`; const q = cl((.66 - d) / .5); const c = paints[i]; if (c[2] !== q) { c[2] = q; const s = (100 - q * 100).toFixed(2); c[0].style.transform = `translate3d(-${s}%,0,0)`; c[1].style.transform = `translate3d(${s}%,0,0)`; } e.classList.toggle('on', q > .85 && d > -.42); });
         back.style.transform = `translate3d(${(-((pos * gap * .12) % backW)).toFixed(1)}px,0,0)`; front.style.transform = `translate3d(${(-(pos * gap) % 480).toFixed(1)}px,0,0)`;
@@ -67,7 +77,7 @@
       }
       const m = run > .04; if (m !== moving) { moving = m; stage.classList.toggle('moving', m); }
       const h = cl(1 - pos * 1.4), z = mix(1, phone ? 1.15 : 1.4, ez(h)), x = phone ? W0 * mix(.27, .5, h) : W0 * mix(.25, .66, ez(h)); jump = Math.max(0, jump - dt / 620); const j = Math.sin(jump * Math.PI) * -120;
-      foxBox.style.transform = `translate3d(${x.toFixed(1)}px,${j.toFixed(1)}px,0) scale(${z.toFixed(3)})`; { /* drawn and moved every frame */ pose(ph + jump * .5, Math.max(run, jump > 0 ? .8 : 0), t); if (shopEls[2].classList.contains('on') && shopEls[2].style.display !== 'none') turn(t); }
+      foxBox.style.transform = `translate3d(${x.toFixed(1)}px,${j.toFixed(1)}px,0) scale(${z.toFixed(3)})`; { /* drawn and moved every frame */ pose(ph + jump * .5, gait || jump > 0 ? 1 : 0, t); if (shopEls[2].classList.contains('on') && shopEls[2].style.display !== 'none') turn(t); }
     }
     if (!still) requestAnimationFrame(frame);
   }
@@ -85,5 +95,5 @@
   const root = document.documentElement, intro = $('#intro'); let over = false;
   const open = () => { if (over) return; over = true; root.classList.add('opened'); try { sessionStorage.setItem('intro2', '1'); } catch (e) {} setTimeout(() => intro.remove(), 1100); };
   if (root.classList.contains('no-intro')) { over = true; root.classList.add('opened'); intro.remove(); } else { root.classList.add('play'); setTimeout(open, 2300); ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach(e => addEventListener(e, open, { once: true, passive: true })); }
-  window.STREET = { go, state: () => ({ pos, run, cur }) };
+  window.STREET = { go, state: () => ({ pos, run, cur, vel, ph, gait }) };
 })();
