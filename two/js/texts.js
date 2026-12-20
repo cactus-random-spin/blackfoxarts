@@ -3,6 +3,15 @@ window.SITE = {
   main: 'en', second: 'fr',
   mail: 'blackfoxarts.france@gmail.com',   // the form opens the visitor's e-mail app with this address
   texts: {
+    "pin.audio": "Audio",
+    "pin.video": "Vidéo",
+    "pin.photo": "Photo",
+    "s.audio.p": "La pub radio fait fredonner le nom du garage à toute la ville.",
+    "s.audio.t": "Audio",
+    "s.video.p": "Le reel de trente secondes de la salle de sport remplit le cours du matin.",
+    "s.video.t": "Vidéo",
+    "s.photo.p": "Les maisons de l’agence donnent envie avant la première visite.",
+    "s.photo.t": "Photo",
     "reach.where": "Toulon et Marseille, France",
     "g.web.3.p": "sur devis",
     "g.web.3": "Animation 2D",

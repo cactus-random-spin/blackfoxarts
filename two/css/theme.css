@@ -220,3 +220,9 @@ h1{font-size:clamp(46px,min(5.6vw,11vh),112px)}h2{font-size:clamp(50px,6.6vw,108
 /* leaders: a dotted line behind the row, the words sit on cream patches (boxes stay the same in both languages) */
 .receipt .bill li>span::after{content:none}.receipt .bill li{background:linear-gradient(90deg,rgba(43,36,32,.38) 45%,#0000 0) 0 calc(100% - .42em)/6px 2px repeat-x}
 .receipt .bill li>span .i18n>span{justify-self:start;background:var(--cream);padding-right:8px}.receipt .bill em .i18n>span{justify-self:end;background:var(--cream);padding-left:8px}
+
+/* eight shops (photo, video, audio added 2026-12-20): a longer street, same scroll per shop */
+.street{height:1000vh}@media(max-width:860px),(max-aspect-ratio:1/1){.street{height:880vh}}
+.print{transform:none}.on .print{animation:print 3.2s infinite var(--ease)}@keyframes print{0%,44%,96%,100%{transform:none}66%,88%{transform:translateY(-125px)}}
+.flash{opacity:0;transform-box:fill-box;transform-origin:center}.on .flash{animation:flash 3.2s infinite}@keyframes flash{0%,40%,58%,100%{opacity:0;transform:scale(.4)}44%{opacity:1;transform:scale(1.15)}}
+.bar{transform-box:fill-box;transform-origin:center;transform:scaleY(.4)}.on .bar{animation:eq .8s calc(var(--i)*-.19s) infinite alternate ease-in-out}@keyframes eq{from{transform:scaleY(.22)}to{transform:none}}

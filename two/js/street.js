@@ -1,4 +1,4 @@
-/* The street: five painted anime shop fronts. Each one is soft grey until the fox arrives, then its colour wipes in with the thing we make for it. */
+/* The street: eight painted anime shop fronts. Each one is soft grey until the fox arrives, then its colour wipes in with the thing we make for it. */
 (function () {
   'use strict';
   const K = '#3a302b', W = '#fbf6ea', Y = '#e6c27a', B = '#5b7fa6', P = '#e8bcbc', G = '#6f9a7a', R = '#d47e66', S = '#c3d8e2', M = '#c4dfc8', BR = '#b98552';
@@ -8,6 +8,7 @@
   const loaf = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})">` + p('M-50 0C-64-40-34-52 0-52S64-40 50 0Z', BR) + l('M-24-38-14-16M2-42 12-18M28-38 36-18', W, 6, 'd') + '</g>';
 
   const shops = {
+    photo: '', video: '', audio: '',
     bakery: r(0, -300, 440, 300, P) + p('M0-300A220 130 0 0 1 440-300Z', R) + c(220, -352, 34, W, 'd') + p('M220-386a34 34 0 0 1 0 68Z', Y) +
       r(36, -190, 232, 138, K, 'd') + r(36, -112, 232, 8, W) + loaf(86, -112, .62) + loaf(152, -112, .62) + loaf(218, -112, .62) + l('M70-58 100-100M104-58 130-100M140-58 160-100', BR, 15) + c(206, -66, 14, Y) + c(236, -66, 14, Y) + r(36, -52, 232, 12, R) +
       r(300, -190, 104, 190, B, 'd') + r(318, -172, 68, 92, S) + c(384, -62, 6, Y) + awning(20, -236, 8, 50, 30, R, W),
@@ -25,15 +26,18 @@
   };
   const mark = '<path d="M5 3 17 13.5h14L43 3l3 25-14 8-8 9-8-9-14-8z"/>';
   const pops = {
+    photo: `<g class="print">${r(150, -600, 140, 130, W, '', 4) + r(162, -588, 116, 86, S) + p('M162-502l40-32 28 20 24-16 26 28Z', G) + c(258, -566, 10, Y)}</g>` + l('M220-440v34M150-402h140', K, 12) + r(120, -626, 70, 34, K, '', 9) + r(90, -604, 260, 166, K, '', 22) + r(90, -566, 260, 12, BR) + c(220, -522, 62, W) + c(220, -522, 46, B) + c(220, -522, 24, K) + c(207, -535, 9, W) + r(290, -590, 44, 22, Y, '', 5) + `<g class="flash"><g transform="translate(34 -14)">${p('M312-579l12-40 9 35 35-19-23 31 38 9-40 7 21 35-33-23-11 38-7-40-35 21 23-33-38-9 40-9Z', W)}</g></g></g>`,
+    video: l('M220-440v44M150-392h140', K, 12) + r(50, -680, 340, 240, K, '', 18) + r(68, -662, 304, 190, S) + p('M68-520c60-50 110-30 160-6s100-40 144-14v68H68Z', G) + c(110, -620, 18, Y) + `<g class="bounce">${c(220, -580, 42, W) + p('M206-602l38 22-38 22Z', R)}</g>` + r(68, -462, 304, 10, '#55555f') + r(68, -462, 304, 10, R, 'scrub'),
+    audio: '<g transform="translate(0 190)">' + [[70, R, 0], [104, Y, 1], [138, G, 2], [302, G, 3], [336, Y, 4], [370, R, 5]].map(([x, f, i]) => `<rect class="bar" style="--i:${i}" x="${x - 9}" y="-650" width="18" height="140" rx="9" fill="${f}"/>`).join('') + l('M220-500v84M150-404h140', K, 12) + l('M160-560c0 70 120 70 120 0', K, 12) + r(172, -680, 96, 150, K, '', 48) + l('M188-650h64M184-622h72M184-594h72M188-566h64', W, 6) + '</g>',
     bakery: l('M120-400v-60M320-400v-60', K, 12) + r(50, -660, 340, 222, W, '', 14) + p('M50-646a14 14 0 0 1 14-14h312a14 14 0 0 1 14 14v22H50Z', K) + c(72, -642, 6, R) + c(92, -642, 6, Y) + c(112, -642, 6, M) + r(70, -604, 150, 146, Y, '', 4) + `<g class="bounce">${loaf(145, -504, 1.05)}</g>` + r(240, -600, 130, 18, K, '', 4) + r(240, -572, 100, 18, K, '', 4) + r(240, -540, 120, 8, '#b9b2a2') + r(240, -524, 130, 8, '#b9b2a2') + r(240, -496, 96, 36, R, 'press', 4) + `<path class="cursor" d="M0 0 0 34 9 26 16 40 23 37 16 23 28 22Z" fill="${K}" stroke="${W}" stroke-width="3" transform="translate(300 -478)"/>`,
     barber: `<g transform="rotate(7 210 -480)">` + r(118, -668, 184, 336, K, '', 26) + r(130, -652, 160, 304, W, '', 16) + p('M130-636a16 16 0 0 1 16-16h128a16 16 0 0 1 16 16v40H130Z', R) + r(148, -634, 74, 14, W, '', 3) + [0, 1, 2, 3, 4].map(i => `<g class="slot" style="--i:${i}">` + r(146, -580 + i * 44, 128, 34, '#e6dccb', '', 6) + r(146, -580 + i * 44, 128, 34, [B, G, Y, P, R][i], 'fill', 6) + l(`M${236} ${-564 + i * 44}l9 9 16-18`, i == 2 || i == 3 ? K : W, 6, 'tick') + '</g>').join('') + '</g>',
     potter: l('M110-380h220', K, 14) + `<ellipse cx="220" cy="-404" rx="120" ry="24" fill="${K}"/><ellipse cx="220" cy="-412" rx="120" ry="24" fill="${R}"/><g class="vase" transform="translate(220 -412)"></g>`,
     florist: l('M110-340v-50M320-340v-50', K, 12) + r(34, -640, 362, 260, K, '', 10) + [0, 1, 2, 3, 4, 5, 6, 7].map(i => r(52 + i * 42, -630, 22, 14, W, '', 3) + r(52 + i * 42, -404, 22, 14, W, '', 3)).join('') + r(52, -606, 326, 168, S) + `<circle class="sunny" cx="120" cy="-560" r="26" fill="${Y}"/>` + r(52, -462, 326, 24, G) + `<g class="grow"><path class="stem" pathLength="1" d="M236-462C236-500 222-510 226-546" fill="none" stroke="${G}" stroke-width="9" stroke-linecap="round"/><g class="leaf">${p('M232-486c26-24 44-18 50-12-10 18-34 20-50 12Z', G)}</g><g class="bloom">${flower(226, -552, 27, R, Y, 7)}</g></g>` + r(52, -426, 326, 8, '#55555f') + r(52, -426, 326, 8, Y, 'scrub'),
     cafe: `<ellipse cx="205" cy="-350" rx="170" ry="26" fill="${K}"/><ellipse cx="205" cy="-358" rx="170" ry="26" fill="${W}"/>` + l('M318-520c66-12 76 92-8 92', W, 24) + p('M72-560h266c0 120-30 196-133 196S72-440 72-560Z', W) + `<ellipse cx="205" cy="-560" rx="133" ry="24" fill="${BR}"/><g transform="translate(149 -522) scale(2.35)" fill="${R}">${mark}</g><g transform="translate(149 -522) scale(2.35)" fill="${W}"><path d="m12 24 9 4.5-6 1.2zM36 24l-9 4.5 6 1.2z"/></g>` + [0, 1, 2].map(i => `<path class="steam" style="--i:${i}" d="M${150 + i * 55}-600c-16-18 16-30 0-50s12-26 2-42" fill="none" stroke="${K}" stroke-width="9"/>`).join('')
   };
-  const names = Object.keys(shops), box = document.querySelector('.shops');
+  const FILE = { photo: 6, video: 7, audio: 8, bakery: 1, barber: 2, potter: 3, florist: 4, cafe: 5 }, names = Object.keys(shops), box = document.querySelector('.shops');
   /* painted anime shop fronts: a soft grey copy until the fox arrives, then the colour wipes in */
-  names.forEach((n, i) => { const d = document.createElement('div'); d.className = 'shop shop--' + n; const src = `assets/anime/shop${i + 1}.webp`; d.innerHTML = `<img class="shade" src="${src}" alt="" draggable="false"><div class="color"><img src="${src}" alt="" draggable="false"></div><div class="popw"><svg class="pop" viewBox="-40 -720 520 720">${pops[n]}</svg></div>`; box.append(d); });
+  names.forEach((n, i) => { const d = document.createElement('div'); d.className = 'shop shop--' + n; const src = `assets/anime/shop${FILE[n]}.webp`; d.innerHTML = `<img class="shade" src="${src}" alt="" draggable="false"><div class="color"><img src="${src}" alt="" draggable="false"></div><div class="popw"><svg class="pop" viewBox="-40 -720 520 720">${pops[n]}</svg></div>`; box.append(d); });
   const paints = [...document.querySelectorAll('.color')].map(c => [c, c.firstChild, -1]), skies = [...document.querySelectorAll('.sky i')];
 
   /* a vase on the wheel, turned in real 3D with flat colours */
@@ -77,7 +81,7 @@
       }
       const m = run > .04; if (m !== moving) { moving = m; stage.classList.toggle('moving', m); }
       const h = cl(1 - pos * 1.4), z = mix(1, phone ? 1.15 : 1.4, ez(h)), x = phone ? W0 * mix(.27, .5, h) : W0 * mix(.25, .66, ez(h)); jump = Math.max(0, jump - dt / 620); const j = Math.sin(jump * Math.PI) * -120;
-      foxBox.style.transform = `translate3d(${x.toFixed(1)}px,${j.toFixed(1)}px,0) scale(${z.toFixed(3)})`; { /* drawn and moved every frame */ pose(ph + jump * .5, gait || jump > 0 ? 1 : 0, t); if (shopEls[2].classList.contains('on') && shopEls[2].style.display !== 'none') turn(t); }
+      foxBox.style.transform = `translate3d(${x.toFixed(1)}px,${j.toFixed(1)}px,0) scale(${z.toFixed(3)})`; { /* drawn and moved every frame */ pose(ph + jump * .5, gait || jump > 0 ? 1 : 0, t); const pot = shopEls[names.indexOf('potter')]; if (pot.classList.contains('on') && pot.style.display !== 'none') turn(t); }
     }
     if (!still) requestAnimationFrame(frame);
   }
