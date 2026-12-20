@@ -209,3 +209,14 @@ h1{font-size:clamp(46px,min(5.6vw,11vh),112px)}h2{font-size:clamp(50px,6.6vw,108
 @media(max-width:860px),(max-aspect-ratio:1/1){.fox{width:calc(var(--u)*226);margin-left:calc(var(--u)*-113)}}
 .footer__fox,.footer__fox[class]{width:12vw}
 @media(max-width:860px){.footer__fox,.footer__fox[class]{width:22vw}}
+/* the whole price guide on the receipt + contact details (owner, 2026-12-20: "where are the prices") */
+.bill{text-align:left;margin:0 0 30px}.bill h3{font-weight:800;font-size:clamp(22px,1.7vw,28px);letter-spacing:0;line-height:1.1;margin:22px 0 6px;padding-top:16px;border-top:3px dashed var(--ink)}.bill h3:first-child{margin-top:0}
+.receipt .bill ul{margin:0}.receipt .bill li{display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding:3px 0;border:0;font-size:clamp(17px,1.25vw,20px)}.receipt .bill li:last-child{border:0}
+.receipt .bill li>span{color:var(--ink);font-size:inherit;flex:1;display:flex;align-items:baseline;gap:6px}.receipt .bill li>span::after{content:'';flex:1;border-bottom:2px dotted rgba(43,36,32,.35);transform:translateY(-4px)}
+.receipt .bill em{grid-row:auto;font-size:inherit;font-weight:800}
+.bill+.bars,.receipt .bill~.bars{margin-top:0}
+.reach{list-style:none;margin:0 0 clamp(28px,3vw,48px);padding:0;display:flex;flex-wrap:wrap;gap:10px 34px;color:var(--cream);font-weight:700;font-size:clamp(19px,1.5vw,24px)}.reach a{color:var(--cream);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:2px}.reach li:first-child{display:flex;gap:10px 24px;flex-wrap:wrap}
+@media(min-width:861px){.prices .container{align-items:start}.prices__head{position:sticky;top:120px}}
+/* leaders: a dotted line behind the row, the words sit on cream patches (boxes stay the same in both languages) */
+.receipt .bill li>span::after{content:none}.receipt .bill li{background:linear-gradient(90deg,rgba(43,36,32,.38) 45%,#0000 0) 0 calc(100% - .42em)/6px 2px repeat-x}
+.receipt .bill li>span .i18n>span{justify-self:start;background:var(--cream);padding-right:8px}.receipt .bill em .i18n>span{justify-self:end;background:var(--cream);padding-left:8px}

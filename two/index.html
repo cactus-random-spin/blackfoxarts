@@ -53,7 +53,7 @@
     <div class="texts">
       <div class="stop stop--hero in">
         <h1 data-i18n="hero.title">We get small businesses seen</h1>
-        <p data-i18n="hero.lead">Websites, apps, animation and graphic design, all made by one studio.</p>
+        <p data-i18n="hero.lead">Photo, video, audio, logos, websites and animation: one studio with over 15 years of experience.</p>
         <p class="actions"><a data-i18n="hero.cta" class="btn btn--main" href="#contact">Get a quote</a></p>
       </div>
       <div class="stop"><h2 data-i18n="s.web.t">Websites</h2><p data-i18n="s.web.p">Customers find the bakery online before they smell the bread.</p></div>
@@ -70,17 +70,57 @@
   <div class="container">
     <div class="prices__head">
       <h2 data-i18n="prices.title">Prices on the counter</h2>
-      <p data-i18n="prices.p">Each price is the starting point. Your quote gives the exact sum before any work begins.</p>
+      <p data-i18n="prices.p">Prices start here and depend on the length and difficulty of the work. Your free quote gives the exact sum before we begin.</p>
     </div>
     <div class="receipt"><div class="receipt__in">
       <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 3 17 13.5h14L43 3l3 25-14 8-8 9-8-9-14-8z"/><path fill="#fbf5e8" d="m12 24 9 4.5-6 1.2zM36 24l-9 4.5 6 1.2z"/></svg><p class="receipt__name">BlackFoxArts</p>
-      <ul>
-        <li><b data-i18n="r.web">Websites</b><span data-i18n="r.web.w">Design, texts, launch</span><em data-i18n="p.web">from <mark>[€ …]</mark></em></li>
-        <li><b data-i18n="r.app">Apps</b><span data-i18n="r.app.w">iPhone and Android</span><em data-i18n="p.app">from <mark>[€ …]</mark></em></li>
-        <li><b data-i18n="r.d3">3D animation</b><span data-i18n="r.d3.w">Model, light, film</span><em data-i18n="p.d3">from <mark>[€ …]</mark></em></li>
-        <li><b data-i18n="r.d2">2D animation</b><span data-i18n="r.d2.w">Script, drawings, film</span><em data-i18n="p.d2">from <mark>[€ …]</mark></em></li>
-        <li><b data-i18n="r.gfx">Graphic design</b><span data-i18n="r.gfx.w">Logo, signs, print</span><em data-i18n="p.gfx">from <mark>[€ …]</mark></em></li>
-      </ul>
+      <!--info2:receipt-->
+      <div class="bill">
+        <h3 data-i18n="g.photo">Photo</h3>
+        <ul>
+          <li><span data-i18n="g.photo.0">Portrait</span><em data-i18n="g.photo.0.p">from €200</em></li>
+          <li><span data-i18n="g.photo.1">Couple</span><em data-i18n="g.photo.1.p">from €250</em></li>
+          <li><span data-i18n="g.photo.2">Pregnancy</span><em data-i18n="g.photo.2.p">from €200</em></li>
+          <li><span data-i18n="g.photo.3">Christening</span><em data-i18n="g.photo.3.p">from €350</em></li>
+          <li><span data-i18n="g.photo.4">Wedding</span><em data-i18n="g.photo.4.p">from €600</em></li>
+          <li><span data-i18n="g.photo.5">Event</span><em data-i18n="g.photo.5.p">from €400</em></li>
+          <li><span data-i18n="g.photo.6">Property</span><em data-i18n="g.photo.6.p">from €100</em></li>
+        </ul>
+        <h3 data-i18n="g.video">Video</h3>
+        <ul>
+          <li><span data-i18n="g.video.0">Advert</span><em data-i18n="g.video.0.p">from €250</em></li>
+          <li><span data-i18n="g.video.1">Wedding</span><em data-i18n="g.video.1.p">from €600</em></li>
+          <li><span data-i18n="g.video.2">Event</span><em data-i18n="g.video.2.p">from €300</em></li>
+          <li><span data-i18n="g.video.3">Video podcast</span><em data-i18n="g.video.3.p">from €600</em></li>
+          <li><span data-i18n="g.video.4">Film and reels</span><em data-i18n="g.video.4.p">from €600</em></li>
+          <li><span data-i18n="g.video.5">Video editing</span><em data-i18n="g.video.5.p">from €200</em></li>
+          <li><span data-i18n="g.video.6">Script</span><em data-i18n="g.video.6.p">from €200</em></li>
+        </ul>
+        <h3 data-i18n="g.audio">Audio</h3>
+        <ul>
+          <li><span data-i18n="g.audio.0">Voice-over</span><em data-i18n="g.audio.0.p">from €200</em></li>
+          <li><span data-i18n="g.audio.1">Sound editing</span><em data-i18n="g.audio.1.p">from €200</em></li>
+          <li><span data-i18n="g.audio.2">Audio podcast</span><em data-i18n="g.audio.2.p">from €250</em></li>
+          <li><span data-i18n="g.audio.3">Recording</span><em data-i18n="g.audio.3.p">from €150</em></li>
+          <li><span data-i18n="g.audio.4">Script</span><em data-i18n="g.audio.4.p">from €200</em></li>
+        </ul>
+        <h3 data-i18n="g.brand">Logos and print</h3>
+        <ul>
+          <li><span data-i18n="g.brand.0">Logo</span><em data-i18n="g.brand.0.p">from €250</em></li>
+          <li><span data-i18n="g.brand.1">Logo animation</span><em data-i18n="g.brand.1.p">from €150</em></li>
+          <li><span data-i18n="g.brand.2">Business cards</span><em data-i18n="g.brand.2.p">from €150</em></li>
+          <li><span data-i18n="g.brand.3">Flyers</span><em data-i18n="g.brand.3.p">from €150</em></li>
+          <li><span data-i18n="g.brand.4">T-shirt design</span><em data-i18n="g.brand.4.p">from €150</em></li>
+        </ul>
+        <h3 data-i18n="g.web">Web, apps, animation</h3>
+        <ul>
+          <li><span data-i18n="g.web.0">Website</span><em data-i18n="g.web.0.p">free quote</em></li>
+          <li><span data-i18n="g.web.1">Mobile app</span><em data-i18n="g.web.1.p">free quote</em></li>
+          <li><span data-i18n="g.web.2">3D animation</span><em data-i18n="g.web.2.p">free quote</em></li>
+          <li><span data-i18n="g.web.3">2D animation</span><em data-i18n="g.web.3.p">free quote</em></li>
+        </ul>
+      </div>
+      <!--/info2:receipt-->
       <i class="bars" aria-hidden="true"></i>
     </div></div>
   </div>
@@ -99,6 +139,17 @@
 <section class="contact" id="contact">
   <div class="container">
     <h2 data-i18n="contact.title">Send us a postcard</h2>
+                <!--info2:reach-->
+    <ul class="reach">
+      <li><a href="tel:+33645406223">+33 6 45 40 62 23</a><a href="tel:+33698800555">+33 6 98 80 05 55</a></li>
+      <li><a href="mailto:blackfoxarts.france@gmail.com">blackfoxarts.france@gmail.com</a></li>
+      <li><a href="https://www.instagram.com/black_fox_arts_france/" rel="noopener" target="_blank">Instagram @black_fox_arts_france</a></li>
+      <li><span data-i18n="reach.where">Toulon and Marseille, France</span></li>
+    </ul>
+    <!--/info2:reach-->
+
+
+
     <form id="contactForm" class="form card" novalidate>
       <label class="card__msg"><span data-i18n="form.msg">What do you need?</span><textarea name="message" rows="6" required></textarea></label>
       <div class="card__side">
@@ -120,9 +171,9 @@
 </main>
 
 <dialog class="modal" id="legal"><button class="modal__close" type="button" aria-label="Close">×</button>
-  <div class="modal__body" data-i18n="legal.html"><h2>Legal notice</h2><p>Publisher: <mark>[company, address, registration number]</mark></p><p>Hosting: <mark>[host name, address, phone]</mark></p></div></dialog>
+  <div class="modal__body" data-i18n="legal.html"><h2>Legal notice</h2><p>Publisher: Black Fox Arts, audiovisual communication. Serge Cheli, 64 chemin de la Baume, 83200 Toulon, France. SIREN 898 903 893. Phone +33 6 45 40 62 23, e-mail blackfoxarts.france@gmail.com.</p><p>Hosting: GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.</p></div></dialog>
 <dialog class="modal" id="privacy"><button class="modal__close" type="button" aria-label="Close">×</button>
-  <div class="modal__body" data-i18n="privacy.html"><h2>Privacy policy</h2><p>The data you send in the form is used only to answer you. Contact for your data: <mark>[e-mail]</mark></p><h3>Visit statistics</h3><p>This site uses no cookies. Three anonymous monthly counters (people, visits, time) are kept by the Abacus service (abacus.jasoncameron.dev). As with any request on the Internet, your IP address is visible to it, but we do not receive it.</p><label class="optout"><input type="checkbox" id="statsOptOut"> Do not count my visits</label></div></dialog>
+  <div class="modal__body" data-i18n="privacy.html"><h2>Privacy policy</h2><p>The data you send in the form is used only to answer you. Contact for your data: blackfoxarts.france@gmail.com</p><h3>Visit statistics</h3><p>This site uses no cookies. Three anonymous monthly counters (people, visits, time) are kept by the Abacus service (abacus.jasoncameron.dev). As with any request on the Internet, your IP address is visible to it, but we do not receive it.</p><label class="optout"><input type="checkbox" id="statsOptOut"> Do not count my visits</label></div></dialog>
 
 <script src="js/texts.js"></script>
 <script src="js/main.js"></script>
