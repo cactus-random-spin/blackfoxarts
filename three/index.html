@@ -15,7 +15,7 @@
 <link rel="icon" href="assets/favicon.svg?v=89462d66" type="image/svg+xml">
 <link rel="stylesheet" href="assets/fonts/fonts.css?v=aee5bc25">
 <link rel="stylesheet" href="css/base.css?v=907000c6">
-<link rel="stylesheet" href="css/theme.css?v=9bbb33d1">
+<link rel="stylesheet" href="css/theme.css?v=1b821344">
 <script>(function(c,on){try{if(/[?&]motion/.test(location.search))localStorage.setItem('motion',1);on=localStorage.getItem('motion')}catch(e){}if(window.WebGL2RenderingContext)c.add(on||/[?&]motion/.test(location.search)||!matchMedia('(prefers-reduced-motion:reduce)').matches?'gl':'still')})(document.documentElement.classList)</script>
 </head>
 <body>
@@ -53,15 +53,15 @@
     <div class="services__text">
       <h2 data-i18n="services.title">What we make</h2>
       <ul>
-        <li data-pose="photo"><h3><button data-i18n="s.photo" type="button">Photo</button></h3><b data-i18n="p.photo">from €100</b><div class="more"><p data-i18n="s.photo.p">Portraits, weddings, events and homes, shot and retouched by us.</p></div></li>
-        <li data-pose="video"><h3><button data-i18n="s.video" type="button">Video</button></h3><b data-i18n="p.video">from €200</b><div class="more"><p data-i18n="s.video.p">Adverts, weddings, video podcasts and reels, from the script to the final cut.</p></div></li>
-        <li data-pose="audio"><h3><button data-i18n="s.audio" type="button">Audio</button></h3><b data-i18n="p.audio">from €150</b><div class="more"><p data-i18n="s.audio.p">Voice-over, podcasts, recording and sound editing.</p></div></li>
-        <li data-pose="brand"><h3><button data-i18n="s.brand" type="button">Logos and cards</button></h3><b data-i18n="p.brand">from €150</b><div class="more"><p data-i18n="s.brand.p">Your logo, still or animated, then business cards, flyers and T-shirts.</p></div></li>
-        <li data-pose="web"><h3><button data-i18n="s.web" type="button">Websites and apps</button></h3><b data-i18n="p.web">on quote</b><div class="more"><p data-i18n="s.web.p">A site in two languages that looks right on every phone, or an app for your customers.</p></div></li>
-        <li data-pose="d3"><h3><button data-i18n="s.d3" type="button">Animation</button></h3><b data-i18n="p.d3">on quote</b><div class="more"><p data-i18n="s.d3.p">Your product in 3D, or a short 2D film that explains what you do.</p></div></li>
+        <li data-pose="photo"><div class="slot" data-pose="photo" aria-hidden="true"></div><h3><button data-i18n="s.photo" type="button">Photo</button></h3><b data-i18n="p.photo">from €100</b><div class="more"><p data-i18n="s.photo.p">Portraits, weddings, events and homes, shot and retouched by us.</p></div></li>
+        <li data-pose="video"><div class="slot" data-pose="video" aria-hidden="true"></div><h3><button data-i18n="s.video" type="button">Video</button></h3><b data-i18n="p.video">from €200</b><div class="more"><p data-i18n="s.video.p">Adverts, weddings, video podcasts and reels, from the script to the final cut.</p></div></li>
+        <li data-pose="audio"><div class="slot" data-pose="audio" aria-hidden="true"></div><h3><button data-i18n="s.audio" type="button">Audio</button></h3><b data-i18n="p.audio">from €150</b><div class="more"><p data-i18n="s.audio.p">Voice-over, podcasts, recording and sound editing.</p></div></li>
+        <li data-pose="brand"><div class="slot" data-pose="brand" aria-hidden="true"></div><h3><button data-i18n="s.brand" type="button">Logos and cards</button></h3><b data-i18n="p.brand">from €150</b><div class="more"><p data-i18n="s.brand.p">Your logo, still or animated, then business cards, flyers and T-shirts.</p></div></li>
+        <li data-pose="web"><div class="slot" data-pose="web" aria-hidden="true"></div><h3><button data-i18n="s.web" type="button">Websites and apps</button></h3><b data-i18n="p.web">on quote</b><div class="more"><p data-i18n="s.web.p">A site in two languages that looks right on every phone, or an app for your customers.</p></div></li>
+        <li data-pose="d3"><div class="slot" data-pose="d3" aria-hidden="true"></div><h3><button data-i18n="s.d3" type="button">Animation</button></h3><b data-i18n="p.d3">on quote</b><div class="more"><p data-i18n="s.d3.p">Your product in 3D, or a short 2D film that explains what you do.</p></div></li>
       </ul>
     </div>
-    <div class="slot" data-pose="service" aria-hidden="true"></div>
+    <div class="services__fig" aria-hidden="true"><div class="slot" data-pose="service"></div></div>
   </div>
 </section>
 
@@ -154,7 +154,7 @@
 <script src="js/main.js?v=fa942d3a"></script>
 <script src="js/ui.js?v=bef87e0c"></script>
 <script src="js/shapes.js?v=2307b21d" defer></script>
-<script src="js/stage.js?v=bf055690" defer></script>
+<script src="js/stage.js?v=ed03473c" defer></script>
 <script src="js/stats.js?v=f905d5a6" defer></script>
 </body>
 </html>

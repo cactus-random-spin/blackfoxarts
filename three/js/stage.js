@@ -41,7 +41,7 @@ void main(){
 }`;
   const FS = `#version 300 es
 precision highp float;
-in vec3 vP; in float vO; flat in float vKa, vKb, vE; uniform vec2 uLight; uniform vec2 uBand; out vec4 o;
+in vec3 vP; in float vO; flat in float vKa, vKb, vE; uniform vec2 uLight; uniform vec2 uBand; uniform float uCut; out vec4 o;
 /* 0 black 1 gold 2 white 3 dark bronze; on the gold band the gold shards turn white */
 vec3 base(float k, bool gold){
   if(k<.5) return vec3(.020,.019,.021);
@@ -59,6 +59,7 @@ vec3 room(vec3 r){
   return c;
 }
 void main(){
+  if(gl_FragCoord.y<uCut) discard;
   vec3 n=normalize(cross(dFdx(vP),dFdy(vP))), v=normalize(vec3(0,0,6.)-vP); if(dot(n,v)<0.) n=-n;
   bool gold=gl_FragCoord.y>uBand.x && gl_FragCoord.y<uBand.y; vec3 b=mix(base(vKa,gold),base(vKb,gold),smoothstep(.35,.65,vE));
   vec3 r=reflect(-v,n); float fr=pow(1.-max(dot(n,v),0.),5.), ao=vO*vO;
@@ -131,7 +132,7 @@ precision highp float; in vec2 vQ; uniform vec2 uFloor; uniform vec2 uBand; out 
   const R = (yaw, pitch, roll) => { const r = Math.PI / 180, [a, b, c] = [yaw * r, pitch * r, (roll || 0) * r], [ca, sa, cb, sb, cc, sc] = [Math.cos(a), Math.sin(a), Math.cos(b), Math.sin(b), Math.cos(c), Math.sin(c)];
     /* roll * pitch * yaw, column-major */ const m = [[ca, 0, sa], [sb * sa, cb, -sb * ca], [-cb * sa, sb, cb * ca]], q = [[cc * m[0][0] - sc * m[1][0], cc * m[0][1] - sc * m[1][1], cc * m[0][2] - sc * m[1][2]], [sc * m[0][0] + cc * m[1][0], sc * m[0][1] + cc * m[1][1], sc * m[0][2] + cc * m[1][2]], m[2]]; return [q[0][0], q[1][0], q[2][0], q[0][1], q[1][1], q[2][1], q[0][2], q[1][2], q[2][2]]; };
 
-  const slots = $$('.slot').map(el => ({ el, sec: el.closest('section') })), goldBox = document.querySelector('.steps'), list = document.querySelector('.services'), pin = document.querySelector('.services__pin'), items = $$('.services li');
+  const slots = $$('.slot').map(el => ({ el, sec: el.closest('.services li:first-child') ? el.closest('section') : el.closest('li,section'), at: el.closest('.services li:first-child') ? .74 : el.closest('li') ? .92 : .55, row: !!el.closest('.services li') })), goldBox = document.querySelector('.steps'), hero = document.querySelector('.hero'), fig = document.querySelector('.services__fig'), items = $$('.services li');
   /* on a touch screen the canvas is taller than the screen by O on both sides and rides with the page, so a figure never lags behind the finger */
   const touch = matchMedia('(pointer:coarse)').matches; if (touch) root.classList.add('touch');
   let W = 0, H = 0, V = 0, O = 0, off = 0, dpr = 1, cap = touch ? 1.5 : 1.75, before = 0, late = 0, sum = 0, T = 1, dur = 1, amp = 1, from = null, to = null, want = null, sc = scrollY, burst = 0, fly = -1, t0 = performance.now(), last = t0, slow = 0, seen = 0, turn = 0;
@@ -143,10 +144,10 @@ precision highp float; in vec2 vQ; uniform vec2 uFloor; uniform vec2 uBand; out 
     W = innerWidth; dpr = Math.min(devicePixelRatio || 1, cap); const w = Math.round(W * dpr), h = Math.round(H * dpr); if (cv.width !== w) cv.width = w; if (cv.height !== h) cv.height = h;
   };
   addEventListener('resize', size); size();
-  /* where the canvas lies now: still while the services are pinned, otherwise tied to the page */
+  /* where the canvas lies now: still while the figure of the services stands beside the moving list, otherwise tied to the page */
   let mode = '';
   function ride(s) {
-    if (!touch) return; const l = list.getBoundingClientRect(), p = pin.getBoundingClientRect(), fixed = p.top - l.top > .5 && l.bottom - p.bottom > .5;
+    if (!touch) return; const l = fig.getBoundingClientRect(), p = fig.firstElementChild.getBoundingClientRect(), fixed = p.height > 0 && p.top - l.top > .5 && l.bottom - p.bottom > .5;
     let y = -O; if (fixed) off = O; else { y = Math.min(s - O, document.body.getBoundingClientRect().bottom + s - H); off = s - y; }
     const k = (fixed ? 'f' : 'a') + y; if (k === mode) return; mode = k; return () => { cv.style.position = fixed ? 'fixed' : 'absolute'; cv.style.transform = `translate3d(0,${y}px,0)`; };
   }
@@ -154,15 +155,18 @@ precision highp float; in vec2 vQ; uniform vec2 uFloor; uniform vec2 uBand; out 
   document.addEventListener('pointerleave', () => mouse.ton = 0);
 
   /* which figure belongs to the place we are at */
-  function service() { const r = list.getBoundingClientRect(), span = r.height - V, k = cl(-(r.top) / Math.max(1, span)) * .9999 * items.length; return { i: Math.floor(k), f: k % 1 }; }
+  /* the list moves with the page; the row that has come up to the middle of the screen is the current one */
+  function service(line) { let k = 0; items.forEach((li, i) => { if (li.getBoundingClientRect().top < V * line) k = i; }); return k; }
   function aim() {
-    let best = slots[0]; for (const s of slots) if (s.sec.getBoundingClientRect().top < V * .55) best = s;
-    let pose = best.el.dataset.pose; if (pose === 'service') { const k = service(); pose = items[k.i].dataset.pose; } return { slot: best, pose };
+    let best = slots[0]; for (const s of slots) if (s.el.offsetWidth && s.sec.getBoundingClientRect().top < V * s.at) best = s;
+    let pose = best.el.dataset.pose; if (pose === 'service') pose = items[service(.7)].dataset.pose; /* the shards start a little before the row lights up */ return { slot: best, pose };
   }
-  const bars = items.map(li => { const b = document.createElement('span'); b.className = 'bar'; li.append(b); return b; });
-  let act = -1, lastF = '';
-  function rows() { const k = service(); if (k.i !== act) { if (act >= 0) bars[act].style.transform = ''; act = k.i; lastF = ''; items.forEach((li, i) => li.classList.toggle('on', i === act)); } const f = k.f.toFixed(3); if (f !== lastF) bars[act].style.transform = `scaleX(${lastF = f})`; }
-  function go(n, a) { from = to || { slot: n.slot, pose: n.pose, s: 'cloud' }; to = { ...n, s: POSE[n.pose].s }; T = 0; amp = a; const same = from.s === to.s && from.s !== 'cloud'; dur = from.s === 'cloud' ? 2.3 : same ? 1.6 : 1.45; if (same && a === 0) dur = 1.2; }
+  items.forEach(li => { const b = document.createElement('span'); b.className = 'bar'; li.append(b); });
+  let act = -1;
+  function rows() { const k = service(W < 861 ? .66 : .58); if (k !== act) { act = k; items.forEach((li, i) => li.classList.toggle('on', i === act)); } }
+  /* on a phone every service has a figure of its own: it is built when its row comes up and then stays there */
+  function go(n, a) { if (to && n.slot.row && to.slot.row) { const up = slots.indexOf(n.slot) < slots.indexOf(to.slot); to = { ...n, s: POSE[n.pose].s }; from = { ...to, s: up ? to.s : 'cloud' }; T = up ? 1 : 0; amp = up ? 0 : a; dur = 1.3; return; }
+    from = to || { slot: n.slot, pose: n.pose, s: 'cloud' }; to = { ...n, s: POSE[n.pose].s }; T = 0; amp = a; const same = from.s === to.s && from.s !== 'cloud'; dur = from.s === 'cloud' ? 2.3 : same ? 1.6 : 1.45; if (same && a === 0) dur = 1.2; if (POSE[n.pose].s !== 'fox' && n.slot === from.slot) dur = .95; }
   const box = s => { const r = s.el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + off + r.height / 2, w: r.width, h: r.height, l: r.left, t: r.top + off }; };
   function place(st, b, time) {
     const p = POSE[st.pose], small = W < 861, k = Math.min(b.w / (st.pose === 'head' ? 1.22 : 1.06), b.h / (st.pose === 'send' ? .62 : 1)) * p.size / 2.45;
@@ -182,23 +186,27 @@ precision highp float; in vec2 vQ; uniform vec2 uFloor; uniform vec2 uBand; out 
       else if (late > seen * .6 && cap > 1) { before = mean; cap = Math.max(1, cap - .35); size(); seen = late = sum = 0; } else { before = 0; seen = late = sum = 0; } } }
     const s = scrollY, dv_ = (s - sc) / V, put = ride(s); sc = s; turn += dv_;
     const e = 1 - Math.exp(-dt * 7); mouse.x += (mouse.tx - mouse.x) * e; mouse.y += (mouse.ty - mouse.y) * e; const e2 = 1 - Math.exp(-dt * 14); mouse.px += (mouse.tx - mouse.px) * e2; mouse.py += (mouse.ty - mouse.py) * e2; mouse.on += (mouse.ton - mouse.on) * e;
-    const n = aim(); if (!to) go(n, 1.15); else { want = n.pose !== to.pose ? n : null; if (want && T >= 1) { go(want, POSE[want.pose].s === to.s ? .28 : .95); want = null; } }
+    const n = aim(); if (!to) go(n, 1.15); else { want = n.pose !== to.pose || n.slot !== to.slot ? n : null; if (want && T >= 1) { go(want, POSE[want.pose].s === to.s ? .28 : .95); want = null; } }
     if (T < 1) T = Math.min(1, T + dt / dur * (want ? 2.6 : 1));
     burst = mix(burst, T < 1 ? Math.sin(Math.PI * T) * amp : 0, .12);
     const A = place(from, box(from.slot), time), B = place(to, box(to.slot), time), m = from.s === 'cloud' ? 1 : sm(T * 1.15), k = mix(A.k, B.k, m), x = mix(A.x, B.x, m), y = mix(A.y, B.y, m);
+    /* the big fox ends where the first screen ends; while the shards fly the edge opens */
+    const open = to.pose === 'head' ? cl((.8 - T) * 6, 0, 3) : from.pose === 'head' ? cl((T - .3) * 9, 0, 9) : 9, edgeY = hero.getBoundingClientRect().bottom + off + open * V;
     const gr = goldBox.getBoundingClientRect(), gb = { top: gr.top + off, bottom: gr.bottom + off }, P = [x / W * 2 - 1, 1 - y / H * 2, 2 * k / W, 2 * k / H];
+    const stay = slots.slice(0, slots.indexOf(to.slot)).filter(q => q.row && q.el.offsetWidth).map(q => ({ q, b: box(q) })).filter(({ b }) => b.t + b.h > off && b.t < off + V).map(({ q, b }) => ({ s: POSE[q.el.dataset.pose].s, G: place({ slot: q, pose: q.el.dataset.pose }, b, time) }));
     /* everything is measured: only now the page is changed */
     if (put) put(); rows(); gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); root.classList.add('live');
     const set = g => { gl.useProgram(g.p); const u = g.u; gl.uniform2f(u.uRes, W, H); gl.uniform4f(u.uPlace, ...P); gl.uniform2f(u.uMouse, mouse.px, mouse.py); gl.uniform1f(u.uTime, time); gl.uniform1f(u.uPush, mouse.on); gl.uniform2f(u.uBand, (H - gb.bottom) * dpr, (H - gb.top) * dpr); gl.uniform1f(u.uBurst, burst); return u; };
     let u = set(shade); const land = sm((T - .72) / .28), sh = from.s === to.s ? mix(A.sh, B.sh, m) : T < .72 ? A.sh * (1 - sm(T * 4)) : B.sh * land;
     if (sh > .01) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.disable(gl.DEPTH_TEST); gl.uniform2f(u.uFloor, (T < .72 ? from : to).pose === 'web' ? -.66 : -1.02, sh * .8); gl.bindVertexArray(sv); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.disable(gl.BLEND); }
     gl.enable(gl.DEPTH_TEST);
-    u = set(main); gl.uniformMatrix3fv(u.uRA, false, A.R); gl.uniformMatrix3fv(u.uRB, false, B.R); gl.uniform1f(u.uT, T); gl.uniform1f(u.uAmp, amp); gl.uniform2f(u.uLight, mouse.x, mouse.y);
+    u = set(main); gl.uniformMatrix3fv(u.uRA, false, A.R); gl.uniformMatrix3fv(u.uRB, false, B.R); gl.uniform1f(u.uT, T); gl.uniform1f(u.uAmp, amp); gl.uniform2f(u.uLight, mouse.x, mouse.y); gl.uniform1f(u.uCut, (H - edgeY) * dpr);
     const b = B.b, pad = W < 861 ? 12 : 40, q_ = (v, w) => v / w * 2 - 1, edge = (z, p) => [q_(z.l - p, W), -q_(z.t + z.h + p, H), q_(z.l + z.w + (z.l < W * .4 ? 0 : p * 3), W), -q_(z.t - p, H)], eb = edge(b, pad), ea = edge(A.b, pad);
     const far = [Math.min(ea[0], eb[0]), Math.min(ea[1], eb[1]), Math.max(ea[2], eb[2]), Math.max(ea[3], eb[3])], cut = from.s === 'cloud' ? 1 : sm(T * 2.6);
     gl.uniform4f(u.uBox, ...far.map((v, i) => mix(v, eb[i], cut))); gl.uniform1f(u.uCloud, from.s === 'cloud' ? 1 : 0);
     let mv = [0, 0, 0]; if (fly >= 0) { fly += dt; const q = fly; if (q < 1.5) { const g = q * q * q * 2.1; mv = [q < .35 ? -Math.sin(q / .35 * 1.57) * .2 : -.2 + (q - .35) ** 2 * 5.2, g * .75, -g * .3]; } else if (q < 3.1) { const g = 1 - sm((q - 1.5) / 1.6); mv = [-g * 4.2, -g * 1.2, 0]; } else fly = -1; }
     gl.uniform3f(u.uMove, ...mv); gl.bindVertexArray(vao(from.s, to.s)); gl.drawArrays(gl.TRIANGLES, 0, N * 3);
+    for (const { s: n, G } of stay) { gl.uniform4f(u.uPlace, G.x / W * 2 - 1, 1 - G.y / H * 2, 2 * G.k / W, 2 * G.k / H); gl.uniformMatrix3fv(u.uRA, false, G.R); gl.uniformMatrix3fv(u.uRB, false, G.R); gl.uniform1f(u.uT, 1); gl.uniform1f(u.uAmp, 0); gl.uniform1f(u.uCloud, 0); gl.uniform3f(u.uMove, 0, 0, 0); gl.bindVertexArray(vao(n, n)); gl.drawArrays(gl.TRIANGLES, 0, N * 3); }
     u = set(dust); gl.uniform4f(u.uBox, ...eb); gl.uniform1f(u.uScroll, turn * .55); gl.uniform1f(u.uR, mix(POSE[from.pose].size, POSE[to.pose].size, m) > 1.5 ? .62 : 1); gl.uniform1f(u.uShow, sm(time / 1.2));
     gl.bindVertexArray(dv); gl.drawArraysInstanced(gl.TRIANGLES, 0, 3, DUST);
   }
@@ -206,7 +214,7 @@ precision highp float; in vec2 vQ; uniform vec2 uFloor; uniform vec2 uBand; out 
   addEventListener('click', e => { if (!to || T < 1 || e.target.closest('a,button,input,textarea,label,dialog,li')) return; const b = box(to.slot); if (Math.hypot(e.clientX - b.x, e.clientY + off - b.y) < Math.min(b.w, b.h) * .5) go({ slot: to.slot, pose: to.pose }, 1.25); });
   window.STAGE = { fly: () => fly = 0, state: () => ({ T, from: from && from.s, to: to && to.s, pose: to && to.pose, cap, ms: +slow.toFixed(1) }), set: f => f({ mouse }) };
   /* a service row brings its figure */
-  items.forEach((li, i) => li.addEventListener('click', () => { const r = list.getBoundingClientRect(), span = r.height - V; scrollTo({ top: scrollY + r.top + span * (i + .4) / items.length, behavior: 'smooth' }); }));
+  items.forEach(li => li.addEventListener('click', () => { const r = li.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + r.height / 2 - V * .5, behavior: 'smooth' }); }));
   const rest = names.filter(n => n !== 'fox' && n !== 'cloud'), idle = window.requestIdleCallback || (f => setTimeout(f, 120));
   const more = () => { if (lost || !rest.length) return; if (T >= 1) shape(rest.shift()); idle(more, { timeout: 400 }); };
   (function start() {
