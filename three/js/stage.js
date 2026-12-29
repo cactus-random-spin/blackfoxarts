@@ -159,11 +159,11 @@ precision highp float; in vec2 vQ; uniform vec2 uFloor; uniform vec2 uBand; out 
   function service(line) { let k = 0; items.forEach((li, i) => { if (li.getBoundingClientRect().top < V * line) k = i; }); return k; }
   function aim() {
     let best = slots[0]; for (const s of slots) if (s.el.offsetWidth && s.sec.getBoundingClientRect().top < V * s.at) best = s;
-    let pose = best.el.dataset.pose; if (pose === 'service') pose = items[service(.7)].dataset.pose; /* the shards start a little before the row lights up */ return { slot: best, pose };
+    let pose = best.el.dataset.pose; if (pose === 'service') pose = items[service(.64)].dataset.pose; /* the same line as in rows(): the figure and the lit row always match */ return { slot: best, pose };
   }
   items.forEach(li => { const b = document.createElement('span'); b.className = 'bar'; li.append(b); });
   let act = -1;
-  function rows() { const k = service(W < 861 ? .66 : .58); if (k !== act) { act = k; items.forEach((li, i) => li.classList.toggle('on', i === act)); } }
+  function rows() { const k = service(fig.offsetWidth ? .64 : .66); if (k !== act) { act = k; items.forEach((li, i) => li.classList.toggle('on', i === act)); } }
   /* on a phone every service has a figure of its own: it is built when its row comes up and then stays there */
   function go(n, a) { if (to && n.slot.row && to.slot.row) { const up = slots.indexOf(n.slot) < slots.indexOf(to.slot); to = { ...n, s: POSE[n.pose].s }; from = { ...to, s: up ? to.s : 'cloud' }; T = up ? 1 : 0; amp = up ? 0 : a; dur = 1.3; return; }
     from = to || { slot: n.slot, pose: n.pose, s: 'cloud' }; to = { ...n, s: POSE[n.pose].s }; T = 0; amp = a; const same = from.s === to.s && from.s !== 'cloud'; dur = from.s === 'cloud' ? 2.3 : same ? 1.6 : 1.45; if (same && a === 0) dur = 1.2; if (POSE[n.pose].s !== 'fox' && n.slot === from.slot) dur = .95; }
