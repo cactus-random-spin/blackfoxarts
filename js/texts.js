@@ -1,10 +1,10 @@
 /* Written by ArtSource/page3.js: edit the texts there. */
 window.SITE = {
   main: 'en', second: 'fr',
-  mail: 'blackfoxarts.france@gmail.com',   // the form opens the visitor's e-mail app with this address
+  mail: 'serge@blackfoxartsgames.com',   // the form opens the visitor's e-mail app with this address
   texts: {
-    "legal.html": "<h2>Mentions légales</h2><p>Éditeur : Black Fox Arts, communication audiovisuelle<br>Serge Cheli, 64 chemin de la Baume, 83200 Toulon, France<br>SIREN 898 903 893<br>blackfoxarts.france@gmail.com, <a href=\"tel:+33645406223\">+33 6 45 40 62 23</a></p><p>Hébergeur : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA, <a href=\"https://support.github.com/\" rel=\"noopener\">support.github.com</a></p>",
-    "privacy.html": "<h2>Confidentialité</h2><p>Les données du formulaire servent uniquement à vous répondre. Contact pour vos données : blackfoxarts.france@gmail.com</p><h3>Statistiques de visite</h3><p>Ce site n’utilise pas de cookies. Trois compteurs mensuels anonymes (personnes, visites, durée) sont tenus par le service Abacus (abacus.jasoncameron.dev). Comme pour toute requête sur Internet, votre adresse IP lui est visible, mais nous ne la recevons pas.</p><label class=\"optout\"><input type=\"checkbox\" id=\"statsOptOut\"> Ne pas compter mes visites</label>",
+    "legal.html": "<h2>Mentions légales</h2><p>Éditeur : Black Fox Arts, communication audiovisuelle<br>Serge Cheli, 64 chemin de la Baume, 83200 Toulon, France<br>SIREN 898 903 893<br>serge@blackfoxartsgames.com, <a href=\"tel:+33645406223\">+33 6 45 40 62 23</a></p><p>Hébergeur : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA, <a href=\"https://support.github.com/\" rel=\"noopener\">support.github.com</a></p>",
+    "privacy.html": "<h2>Confidentialité</h2><p>Les données du formulaire servent uniquement à vous répondre. Contact pour vos données : serge@blackfoxartsgames.com</p><h3>Statistiques de visite</h3><p>Ce site n’utilise pas de cookies. Trois compteurs mensuels anonymes (personnes, visites, durée) sont tenus par le service Abacus (abacus.jasoncameron.dev). Comme pour toute requête sur Internet, votre adresse IP lui est visible, mais nous ne la recevons pas.</p><label class=\"optout\"><input type=\"checkbox\" id=\"statsOptOut\"> Ne pas compter mes visites</label>",
     "nav.services": "Services",
     "nav.prices": "Tarifs",
     "nav.steps": "Déroulement",
