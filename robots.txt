@@ -1,3 +1,3 @@
 User-agent: *
-Disallow: /
-# At launch: replace "Disallow: /" with "Allow: /"
+Allow: /
+Sitemap: https://blackfoxartsgames.com/sitemap.xml

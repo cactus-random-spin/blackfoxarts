@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Website statistics — BlackFoxArts</title>
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/theme.css">
+<link rel="icon" href="assets/favicon.svg?v=89462d66" type="image/svg+xml">
+<link rel="stylesheet" href="css/theme.css?v=1b821344">
 <style>
 :root{--teal:var(--ink);--gold:var(--accent)}
 *{box-sizing:border-box}
@@ -64,7 +64,7 @@ tbody tr:last-child td{border-bottom:0}
 <script>
 (async () => {
   const q = new URLSearchParams(location.search), test = q.has('stats-test');
-  const NS = 'blackfoxarts-5nxek' + (test ? '-test' : ''), API = 'https://abacus.jasoncameron.dev', FIRST = '2026-12';
+  const NS = 'blackfoxarts-5nxek-three' + (test ? '-test' : ''), API = 'https://abacus.jasoncameron.dev', FIRST = '2026-12';
   const T = {
     en: { h1: 'Website statistics', h2: 'Month by month', cur: 'This month', load: 'Loading…', sub: 'How many people visit the site and how long they stay.', people: 'People', visits: 'Visits', total: 'Total time', avg: 'Time per visit', month: 'Month', err: 'The counters are not responding right now. Please try again in a few minutes.',
       note: 'A person is counted once a month per browser, so the same person on a phone and on a computer counts as two. Time is measured only while the page is on screen and in use, in steps of 15 seconds.', s: 's', m: 'min', h: 'h' },

@@ -1,6 +1,6 @@
 // Saves the monthly counters into data/stats.json (the counter service forgets them after about 5 months).
 import { readFileSync, writeFileSync } from 'node:fs';
-const API = 'https://abacus.jasoncameron.dev/get/blackfoxarts-5nxek/';
+const API = 'https://abacus.jasoncameron.dev/get/blackfoxarts-5nxek-three/';
 const file = 'data/stats.json', data = JSON.parse(readFileSync(file, 'utf8'));
 const d = new Date(), cur = d.toISOString().slice(0, 7);
 const prev = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - 1, 15)).toISOString().slice(0, 7);

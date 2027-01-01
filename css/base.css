@@ -49,4 +49,4 @@ html[data-l="1"] .i18n>:nth-child(2),html[data-l="2"] .i18n>:nth-child(1){visibi
   .nav{position:fixed;inset:68px 0 0;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:var(--bg);font-size:24px;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
   .nav.open{visibility:visible;opacity:1}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){:root:not(.gl) *,:root:not(.gl) *::before,:root:not(.gl) *::after{transition-duration:.01ms!important;animation-duration:.01ms!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
